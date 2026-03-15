@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>م.زانا — ئەندازیار</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ══ DEFAULT THEME: Gold & Cyan ══ */
+:root{
+  --bg:#050c1a;--bg2:#080f1f;--card:#0e1930;--card2:#111e38;
+  --gold:#f5a623;--gold2:#ffc455;
+  --cyan:#00e5ff;--cyan2:#00b8cc;
+  --violet:#b44eff;--green:#00ff88;--pink:#ff3cac;
+  --text:#e8f0ff;--text2:#7a98c8;--text3:#3a5070;
+  --border:rgba(245,166,35,0.18);
+  --acc1:var(--gold);--acc2:var(--gold2);
+  --nav-h:66px;
+  --ng:0 0 8px rgba(245,166,35,0.8),0 0 20px rgba(245,166,35,0.4),0 0 40px rgba(245,166,35,0.15);
+  --nc:0 0 8px rgba(0,229,255,0.8),0 0 20px rgba(0,229,255,0.4),0 0 40px rgba(0,229,255,0.1);
+}
+/* ══ THEME 2: Purple Neon ══ */
+.theme-purple{
+  --bg:#07030f;--bg2:#0b061a;--card:#120920;--card2:#160c26;
+  --gold:#c97eff;--gold2:#e0aaff;
+  --cyan:#ff6ef7;--cyan2:#cc44cc;
+  --violet:#7b2be2;--green:#a855f7;--pink:#f472b6;
+  --text:#f0e8ff;--text2:#9b7ec8;--text3:#4a3060;
+  --border:rgba(201,126,255,0.2);
+  --ng:0 0 8px rgba(201,126,255,0.8),0 0 20px rgba(201,126,255,0.4),0 0 40px rgba(201,126,255,0.15);
+  --nc:0 0 8px rgba(255,110,247,0.8),0 0 20px rgba(255,110,247,0.4);
+}
+/* ══ THEME 3: Green Matrix ══ */
+.theme-green{
+  --bg:#020f05;--bg2:#031409;--card:#041a0a;--card2:#062010;
+  --gold:#00ff88;--gold2:#2eff9a;
+  --cyan:#00e5a0;--cyan2:#00bb7a;
+  --violet:#00c4a0;--green:#00ff44;--pink:#00ffd4;
+  --text:#e8fff0;--text2:#6ab88a;--text3:#2a5040;
+  --border:rgba(0,255,136,0.18);
+  --ng:0 0 8px rgba(0,255,136,0.8),0 0 20px rgba(0,255,136,0.4),0 0 40px rgba(0,255,136,0.1);
+  --nc:0 0 8px rgba(0,229,160,0.8),0 0 20px rgba(0,229,160,0.4);
+}
+/* ══ THEME 4: Sunset Red ══ */
+.theme-sunset{
+  --bg:#0f0500;--bg2:#180900;--card:#1e0c02;--card2:#251005;
+  --gold:#ff7b35;--gold2:#ffaa55;
+  --cyan:#ff3cac;--cyan2:#cc1a88;
+  --violet:#ff6b35;--green:#ff9f45;--pink:#ff4488;
+  --text:#fff0e8;--text2:#c8886a;--text3:#604030;
+  --border:rgba(255,123,53,0.2);
+  --ng:0 0 8px rgba(255,123,53,0.8),0 0 20px rgba(255,123,53,0.4),0 0 40px rgba(255,123,53,0.1);
+  --nc:0 0 8px rgba(255,60,172,0.8),0 0 20px rgba(255,60,172,0.4);
+}
+/* ══ LIGHT MODE ══ */
+.light{
+  --bg:#f0f4fc;--bg2:#e8eef8;--card:#fff;--card2:#f5f8ff;
+  --gold:#c97b10;--gold2:#e8921a;
+  --cyan:#0088aa;--cyan2:#006688;
+  --violet:#7b2fc9;--green:#007744;--pink:#c0106a;
+  --text:#0d1b30;--text2:#3a5270;--text3:#8aabcc;
+  --border:rgba(201,123,16,0.2);
+  --ng:0 2px 12px rgba(201,123,16,0.3);
+  --nc:0 2px 12px rgba(0,136,170,0.3);
+}
+/* Theme switcher pill */
+.theme-sw{display:flex;gap:4px;padding:3px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:50px}
+.tbtn{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);cursor:pointer;transition:all .2s;flex-shrink:0}
+.tbtn:hover{transform:scale(1.2)}
+.tbtn.on{border-color:#fff;box-shadow:0 0 8px rgba(255,255,255,0.6)}
+.t1{background:linear-gradient(135deg,#f5a623,#00e5ff)}
+.t2{background:linear-gradient(135deg,#c97eff,#ff6ef7)}
+.t3{background:linear-gradient(135deg,#00ff88,#00e5a0)}
+.t4{background:linear-gradient(135deg,#ff7b35,#ff3cac)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Kufi Arabic',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:9000;height:var(--nav-h);background:rgba(5,12,26,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,166,35,0.1);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;transition:all .3s}
+.light nav{background:rgba(240,244,252,0.93)}
+.logo{font-size:1.35rem;font-weight:800;color:var(--gold);text-shadow:var(--ng)}
+.logo span{color:var(--text);font-weight:300;text-shadow:none}
+.nlinks{display:flex;gap:1.6rem;list-style:none}
+.nlinks a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;position:relative;padding-bottom:3px;transition:color .2s}
+.nlinks a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:1.5px;background:var(--cyan);box-shadow:var(--nc);transition:width .3s}
+.nlinks a:hover{color:var(--cyan)}
+.nlinks a:hover::after{width:100%}
+.nright{display:flex;align-items:center;gap:.5rem}
+.ctrl-group{display:flex;align-items:center;gap:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:3px;overflow:hidden}
+.lang-sw{display:flex;gap:2px;background:transparent;border:none;padding:0}
+.lbtn{padding:5px 10px;border-radius:50px;border:none;background:transparent;color:var(--text2);font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;transition:all .2s;letter-spacing:.3px}
+.lbtn.on{background:var(--gold);color:#050c1a;box-shadow:0 1px 6px rgba(245,166,35,0.4)}
+.lbtn:hover:not(.on){background:rgba(255,255,255,0.1);color:var(--text)}
+.ctrl-divider{width:1px;height:20px;background:rgba(255,255,255,0.12);margin:0 3px;flex-shrink:0}
+.mbtn{background:transparent;border:none;color:var(--text);padding:5px 10px;border-radius:50px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;transition:all .25s}
+.mbtn:hover{background:rgba(245,166,35,0.12);color:var(--gold)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:var(--nav-h)}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:70px 70px}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orbP ease-in-out infinite alternate}
+.o1{width:500px;height:500px;background:rgba(245,166,35,0.07);top:-100px;right:-100px;animation-duration:7s}
+.o2{width:400px;height:400px;background:rgba(0,229,255,0.05);bottom:-80px;left:-80px;animation-duration:9s}
+.o3{width:300px;height:300px;background:rgba(180,78,255,0.05);top:45%;right:28%;animation-duration:8s}
+@keyframes orbP{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.2)}}
+.scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,229,255,0.008) 3px,rgba(0,229,255,0.008) 4px)}
+.ficons{position:absolute;inset:0;pointer-events:none}
+.fi{position:absolute;opacity:.12;animation:fiUp linear infinite;filter:drop-shadow(0 0 5px var(--cyan))}
+@keyframes fiUp{0%{transform:translateY(0) rotate(0deg);opacity:.06}50%{opacity:.18;transform:translateY(-40px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg);opacity:.06}}
+.hcont{text-align:center;position:relative;z-index:2;padding:2rem;max-width:820px}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.2);padding:6px 20px;border-radius:50px;font-size:.8rem;color:var(--cyan);margin-bottom:1.5rem;animation:fup .9s ease both}
+.hname{font-size:clamp(3rem,9vw,6.5rem);font-weight:900;line-height:1.05;margin-bottom:.6rem;animation:fdn .9s ease .2s both}
+.hw{color:var(--text)}
+.hg{color:var(--gold);text-shadow:var(--ng);position:relative;display:inline-block}
+.hg::after{content:'';position:absolute;bottom:2px;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:var(--ng);border-radius:2px;transform:scaleX(0);animation:lin .7s ease 1.3s forwards}
+@keyframes lin{to{transform:scaleX(1)}}
+.hsub{font-size:clamp(.9rem,2vw,1.15rem);color:var(--text2);font-weight:300;margin-bottom:2.5rem;animation:fup .9s ease .4s both}
+.hbtns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fup .9s ease .6s both}
+.bn{padding:11px 28px;border-radius:8px;font-size:.9rem;font-weight:700;font-family:'Noto Kufi Arabic',sans-serif;text-decoration:none;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s}
+.bg{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#050c1a;box-shadow:0 4px 18px rgba(245,166,35,0.35)}
+.bg:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(245,166,35,0.5)}
+.bgh{background:rgba(0,229,255,0.07);color:var(--cyan);border:1px solid rgba(0,229,255,0.25)}
+.bgh:hover{transform:translateY(-3px);box-shadow:var(--nc);border-color:var(--cyan)}
+.hstats{position:absolute;bottom:1.8rem;right:0;left:0;display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;padding:0 1rem;animation:fup .9s ease .8s both}
+.hst{text-align:center}
+.hsn{font-size:1.7rem;font-weight:800;color:var(--gold);text-shadow:var(--ng)}
+.hsl{font-size:.72rem;color:var(--text3);margin-top:2px}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.salt{background:var(--bg2)}
+.sfull{max-width:100%;padding:5rem 0}
+.inner{max-width:1100px;margin:0 auto;padding:0 2rem}
+.shdr{text-align:center;margin-bottom:3rem}
+.stag{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:2px;color:var(--cyan);background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.16);padding:5px 16px;border-radius:50px;margin-bottom:.9rem}
+.stitle{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800;line-height:1.2}
+.slines{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:.9rem}
+.sl{height:2px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,var(--gold));box-shadow:var(--ng);border-radius:2px}
+.sl.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:var(--ng)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+/* ── ADMIN EXPORT ── */
+.ig-export-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5a623,#ffc455);color:#050c1a;border:none;border-radius:10px;padding:11px 24px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;transition:all .25s;box-shadow:0 4px 18px rgba(245,166,35,0.3)}
+.ig-export-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(245,166,35,0.5)}
+/* ── INSTAGRAM OWNER ── */
+.igown{display:flex;justify-content:center;margin-bottom:2.5rem}
+.owncard{background:linear-gradient(135deg,#1a0a2e,#0a1a2e);border-radius:26px;padding:2.5rem 2rem 2rem;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:all .4s;width:100%;max-width:300px;text-align:center;box-shadow:0 0 0 2px rgba(238,42,123,0.25),0 20px 60px rgba(238,42,123,0.12)}
+.owncard::before{content:'';position:absolute;inset:-2px;border-radius:28px;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7,#ee2a7b,#f9ce34);background-size:300% 300%;animation:igbs 4s linear infinite;z-index:-1}
+@keyframes igbs{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.owncard::after{content:'';position:absolute;inset:2px;border-radius:26px;background:linear-gradient(135deg,#1a0a2e,#0a1a2e);z-index:-1}
+.owncard:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 2px rgba(238,42,123,0.4),0 28px 70px rgba(238,42,123,0.2)}
+.owncrown{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f9ce34,#ee2a7b);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:2px;padding:3px 14px;border-radius:50px;box-shadow:0 4px 14px rgba(238,42,123,0.45);white-space:nowrap;z-index:1}
+.ownav{position:relative;width:96px;height:96px;margin-bottom:1.1rem}
+.ownav::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);background-size:300% 300%;animation:igbs 3s linear infinite}
+.ownav::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#1a0a2e}
+.owninit{position:absolute;inset:3px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.owninit span{font-size:1.9rem;font-weight:900;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ownname{font-size:1.1rem;font-weight:800;margin-bottom:.25rem}
+.ownhandle{font-size:.78rem;color:rgba(238,42,123,.75);margin-bottom:1rem;font-weight:600}
+.ownstats{display:flex;gap:1.4rem;margin-bottom:1.2rem}
+.ownst{text-align:center}
+.ownsn{font-size:.95rem;font-weight:800;background:linear-gradient(135deg,#f9ce34,#ee2a7b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ownsl{font-size:.65rem;color:var(--text3);margin-top:1px}
+.ownfol{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7);background-size:200%;color:#fff;padding:9px 26px;border-radius:50px;font-size:.82rem;font-weight:800;box-shadow:0 5px 18px rgba(238,42,123,0.4);animation:igbs 3s ease infinite;transition:all .3s}
+.owncard:hover .ownfol{transform:scale(1.05);box-shadow:0 8px 26px rgba(238,42,123,0.6)}
+
+/* ── IG GRID ── */
+.iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1.1rem;margin-top:1.5rem}
+.igcard{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,0.05);border-radius:18px;padding:1.4rem .9rem 1.1rem;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:all .35s;text-align:center}
+.igcard::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(255,60,172,0.06),transparent 60%);opacity:0;transition:opacity .35s}
+.igcard:hover::before{opacity:1}
+.igcard:hover{transform:translateY(-7px);border-color:rgba(255,60,172,0.2);box-shadow:0 12px 34px rgba(255,60,172,0.1)}
+.igcard::after{content:'';position:absolute;bottom:0;right:0;left:0;height:2.5px;border-radius:0 0 18px 18px;background:linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7);box-shadow:0 0 10px rgba(238,42,123,0.5);transform:scaleX(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.igcard:hover::after{transform:scaleX(1)}
+.igavwrap{position:relative;width:68px;height:68px;margin-bottom:.9rem}
+.igavwrap::before{content:'';position:absolute;inset:-2.5px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7,#ee2a7b);animation:igsp 4s linear infinite}
+@keyframes igsp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.igavwrap::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--card)}
+.igav{position:absolute;inset:2px;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(238,42,123,0.18),rgba(98,40,215,0.18))}
+.igav span{font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#f9ce34,#ee2a7b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.igbadge{position:absolute;top:10px;left:10px;width:20px;height:20px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.ignm{font-size:.82rem;font-weight:700;margin-bottom:.25rem;line-height:1.3}
+.ighnd{font-size:.68rem;color:var(--text3);margin-bottom:.8rem}
+.igfol{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ee2a7b,#6228d7);color:#fff;padding:5px 15px;border-radius:50px;font-size:.7rem;font-weight:700;box-shadow:0 3px 12px rgba(238,42,123,0.28);transition:all .25s}
+.igcard:hover .igav{cursor:pointer}
+.igav-upload{position:absolute;inset:2px;z-index:3;border-radius:50%;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;cursor:pointer}
+.igavwrap:hover .igav-upload{opacity:1}
+.igav-upload svg{filter:drop-shadow(0 0 4px rgba(255,255,255,0.4))}
+/* owner upload */
+.own-upload-btn{position:absolute;inset:3px;z-index:3;border-radius:50%;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;cursor:pointer}
+.ownav:hover .own-upload-btn{opacity:1}
+.ig-img-real{position:absolute;inset:2px;z-index:2;border-radius:50%;object-fit:cover;width:calc(100% - 4px);height:calc(100% - 4px)}
+.own-img-real{position:absolute;inset:3px;z-index:2;border-radius:50%;object-fit:cover;width:calc(100% - 6px);height:calc(100% - 6px)}
+
+/* ── ABOUT ── */
+.abg{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:center}
+.abav{aspect-ratio:1;border-radius:22px;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(0,229,255,0.15);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.abav::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(245,166,35,0.06),transparent 60%)}
+.abtxt h3{font-size:1.45rem;font-weight:800;margin-bottom:.9rem}
+.abtxt p{color:var(--text2);line-height:1.9;font-size:.9rem;margin-bottom:.9rem}
+.sktags{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.3rem}
+.sk{background:rgba(0,229,255,0.05);border:1px solid rgba(0,229,255,0.15);color:var(--cyan);padding:5px 12px;border-radius:6px;font-size:.78rem;font-weight:600;transition:all .2s;cursor:default}
+.sk:hover{box-shadow:var(--nc);transform:translateY(-2px)}
+.sbrow{display:flex;gap:10px;margin-top:1.3rem;flex-wrap:wrap}
+.sbbtn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:1px solid var(--border);background:rgba(245,166,35,0.05);color:var(--text);text-decoration:none;font-size:.84rem;font-weight:600;transition:all .25s}
+.sbbtn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* ── TELEGRAM ── */
+.tgwrap{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(34,158,217,0.2);border-radius:22px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;position:relative;overflow:hidden}
+.tgwrap::before{content:'';position:absolute;top:0;right:0;bottom:0;width:3.5px;background:linear-gradient(180deg,#229ED9,rgba(34,158,217,0));box-shadow:0 0 16px rgba(34,158,217,0.5)}
+.tgico{font-size:3.2rem;margin-bottom:.9rem;filter:drop-shadow(0 0 10px rgba(34,158,217,0.55))}
+.tgwrap h3{font-size:1.35rem;font-weight:800;margin-bottom:.7rem}
+.tgwrap>div>p{color:var(--text2);font-size:.88rem;line-height:1.85;margin-bottom:1.3rem}
+.tgfs{display:flex;flex-direction:column;gap:9px}
+.tgf{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(34,158,217,0.05);border:1px solid rgba(34,158,217,0.1);border-radius:10px;cursor:pointer;transition:all .2s}
+.tgf:hover{background:rgba(34,158,217,0.1);border-color:rgba(34,158,217,0.25);transform:translateX(-4px)}
+.tgfi{font-size:1.2rem;flex-shrink:0}
+.tgft{font-size:.84rem;font-weight:600}
+.tgfs2{font-size:.72rem;color:var(--text3);margin-top:2px}
+.btg{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#229ED9,#1a7daa);color:#fff;padding:11px 24px;border-radius:10px;font-size:.88rem;font-weight:700;border:none;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;text-decoration:none;transition:all .25s;box-shadow:0 4px 18px rgba(34,158,217,0.3)}
+.btg:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(34,158,217,0.45)}
+
+/* ── INFO CARDS ── */
+.icgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem}
+.icard{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,0.04);border-radius:16px;padding:1.7rem;transition:all .35s;position:relative;overflow:hidden;cursor:pointer}
+.icard::before{content:'';position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--violet),transparent);opacity:0;transition:opacity .35s}
+.icard:hover{transform:translateY(-7px);border-color:rgba(180,78,255,0.17);box-shadow:0 16px 38px rgba(180,78,255,0.07)}
+.icard:hover::before{opacity:1}
+.icico{font-size:2.1rem;margin-bottom:.9rem;display:inline-block;filter:drop-shadow(0 0 6px rgba(180,78,255,0.3))}
+.icard h4{font-size:.97rem;font-weight:700;margin-bottom:.55rem}
+.icard p{color:var(--text2);font-size:.84rem;line-height:1.85}
+.icmore{display:inline-flex;align-items:center;gap:5px;margin-top:.9rem;font-size:.75rem;font-weight:700;color:var(--violet);opacity:.65;transition:opacity .2s}
+.icard:hover .icmore{opacity:1}
+
+/* ── BOOKS BIG CARD ── */
+.bk-bigcard{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:22px;padding:2.2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all .35s;
+  box-shadow:0 4px 24px rgba(245,166,35,0.06);
+}
+.bk-bigcard:hover{transform:translateY(-5px);border-color:rgba(245,166,35,0.45);box-shadow:0 16px 48px rgba(245,166,35,0.12)}
+.bk-bigcard::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at right top,rgba(245,166,35,0.07),transparent 60%);transition:opacity .35s}
+.bk-bigcard:hover::before{opacity:1.5}
+.bk-bigcard-left{display:flex;align-items:center;gap:1.4rem;position:relative;z-index:1}
+.bk-bigcard-ico{font-size:3.5rem;filter:drop-shadow(0 0 14px rgba(245,166,35,0.5));animation:bkBob 3s ease-in-out infinite}
+@keyframes bkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bk-bigcard-title{font-size:1.3rem;font-weight:800;margin-bottom:.35rem}
+.bk-bigcard-sub{font-size:.88rem;color:var(--text2)}
+.bk-bigcard-sub span:first-child{color:var(--gold);font-weight:700;font-size:1.05rem}
+.bk-bigcard-right{display:flex;align-items:center;gap:1.2rem;position:relative;z-index:1}
+.bk-bigcard-preview{display:flex;gap:-8px}
+.bk-bigcard-preview .bk-thumb{width:44px;height:58px;border-radius:7px;border:2px solid var(--bg);object-fit:cover;margin-left:-10px;box-shadow:0 3px 10px rgba(0,0,0,0.3);transition:transform .2s}
+.bk-bigcard-preview .bk-thumb-empty{width:44px;height:58px;border-radius:7px;background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(245,166,35,0.05));border:1px dashed rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-left:-10px}
+.bk-bigcard:hover .bk-thumb{transform:translateY(-4px)}
+.bk-bigcard-arrow{font-size:1.6rem;color:var(--gold);opacity:.6;transition:all .3s;text-shadow:var(--ng)}
+.bk-bigcard:hover .bk-bigcard-arrow{opacity:1;transform:translateX(-6px)}
+.bk-bigcard-shine{position:absolute;top:0;right:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);transition:right .6s ease;pointer-events:none}
+.bk-bigcard:hover .bk-bigcard-shine{right:120%}
+
+/* ── BOOKS PANEL ── */
+.bkpanel-over{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,5,15,0.9);backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:1rem}
+.bkpanel-over.on{display:flex}
+.bkpanel{background:linear-gradient(160deg,#0a1020,#0e1930);border:1px solid rgba(245,166,35,0.2);border-radius:26px;max-width:860px;width:100%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;animation:bkIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bkIn{from{opacity:0;transform:scale(.9) translateY(30px)}}
+.bkpanel-hdr{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;border-bottom:1px solid rgba(245,166,35,0.12);background:rgba(245,166,35,0.03);flex-shrink:0}
+.bkpanel-cls{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text2);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .2s}
+.bkpanel-cls:hover{background:rgba(255,255,255,0.12);color:var(--text)}
+
+/* Add form */
+.bkadd-wrap{padding:1.4rem 2rem;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0}
+.bkadd-form{display:flex;gap:1rem;align-items:flex-start}
+.bkadd-img-wrap{flex-shrink:0}
+.bkadd-img-preview{width:72px;height:94px;border-radius:10px;background:rgba(245,166,35,0.05);border:1.5px dashed rgba(245,166,35,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;overflow:hidden}
+.bkadd-img-preview:hover{border-color:rgba(245,166,35,0.6);background:rgba(245,166,35,0.08)}
+.bkadd-img-preview img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.bkadd-fields{display:flex;flex-direction:column;gap:.7rem;flex:1}
+.bk-inp{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--text);border-radius:10px;padding:10px 14px;font-size:.88rem;font-family:'Noto Kufi Arabic',sans-serif;outline:none;transition:border-color .2s;width:100%}
+.bk-inp:focus{border-color:rgba(245,166,35,0.5);background:rgba(245,166,35,0.04)}
+.bk-inp::placeholder{color:var(--text3)}
+.bk-addbtn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#050c1a;border:none;border-radius:10px;padding:10px 20px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;display:flex;align-items:center;gap:7px;transition:all .25s;white-space:nowrap}
+.bk-addbtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,166,35,0.4)}
+.bk-addbtn span:first-child{font-size:1.2rem;line-height:1}
+
+/* Books grid inside panel */
+.bkpanel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;padding:1.4rem 2rem;overflow-y:auto;flex:1}
+.bkpanel-grid::-webkit-scrollbar{width:4px}
+.bkpanel-grid::-webkit-scrollbar-track{background:transparent}
+.bkpanel-grid::-webkit-scrollbar-thumb{background:rgba(245,166,35,0.3);border-radius:2px}
+.bk-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;transition:all .3s;position:relative;cursor:default}
+.bk-card a,.bk-card[href]{cursor:pointer}
+.bk-card:hover{transform:translateY(-5px);border-color:rgba(245,166,35,0.25);box-shadow:0 10px 28px rgba(0,0,0,0.3)}
+.bk-card-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.bk-card-noimg{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,rgba(245,166,35,0.12),rgba(180,78,255,0.08));display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.bk-card-body{padding:.65rem .75rem .8rem}
+.bk-card-title{font-size:.75rem;font-weight:700;line-height:1.4;margin-bottom:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk-card-author{font-size:.65rem;color:var(--text3);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bk-card-link{font-size:.65rem;color:var(--cyan);margin-top:3px;font-weight:600}
+.bk-card-del{position:absolute;top:6px;left:6px;width:24px;height:24px;background:rgba(255,60,60,0.8);border:none;border-radius:50%;color:#fff;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.bk-card:hover .bk-card-del{opacity:1}
+.bk-empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text3);font-size:.9rem}
+
+@media(max-width:600px){
+  .bk-bigcard{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .bkadd-form{flex-direction:column}
+  .bkpanel-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  .bkpanel-hdr,.bkadd-wrap,.bkpanel-grid{padding-left:1.2rem;padding-right:1.2rem}
+}
+
+/* User cards in home grid */
+.bk-user-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.2rem .8rem;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:all .3s}
+.bk-user-card:hover{transform:translateY(-5px);border-color:rgba(245,166,35,0.3);box-shadow:0 10px 28px rgba(0,0,0,0.3)}
+.bk-user-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,rgba(245,166,35,0.2),rgba(180,78,255,0.15));border:2px solid rgba(245,166,35,0.25);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;margin-bottom:.7rem;color:var(--gold)}
+.bk-user-name{font-size:.88rem;font-weight:700;margin-bottom:.3rem}
+.bk-user-cnt{font-size:.7rem;color:var(--text3)}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1.1rem}
+.pcard{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,0.04);border-radius:16px;padding:1.5rem 1.7rem;display:flex;align-items:flex-start;gap:.9rem;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:all .35s}
+.pcard::before{content:'';position:absolute;inset:0;border-radius:16px;opacity:0;transition:opacity .35s}
+.pcard::after{content:'';position:absolute;bottom:0;right:0;left:0;height:2.5px;border-radius:0 0 16px 16px;transform:scaleX(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pcard:hover::before{opacity:1}
+.pcard:hover::after{transform:scaleX(1)}
+.pcard:hover{transform:translateY(-6px)}
+.cg::before{background:radial-gradient(ellipse at top right,rgba(245,166,35,0.07),transparent 60%)}
+.cg::after{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:var(--ng)}
+.cg:hover{border-color:rgba(245,166,35,0.28);box-shadow:0 10px 32px rgba(245,166,35,0.09)}
+.cc::before{background:radial-gradient(ellipse at top right,rgba(0,229,255,0.06),transparent 60%)}
+.cc::after{background:linear-gradient(90deg,var(--cyan),var(--cyan2));box-shadow:var(--nc)}
+.cc:hover{border-color:rgba(0,229,255,0.25);box-shadow:0 10px 32px rgba(0,229,255,0.07)}
+.cv::before{background:radial-gradient(ellipse at top right,rgba(180,78,255,0.06),transparent 60%)}
+.cv::after{background:linear-gradient(90deg,var(--violet),#8a2be2)}
+.cv:hover{border-color:rgba(180,78,255,0.25);box-shadow:0 10px 32px rgba(180,78,255,0.07)}
+.cgr::before{background:radial-gradient(ellipse at top right,rgba(0,255,136,0.06),transparent 60%)}
+.cgr::after{background:var(--green)}
+.cgr:hover{border-color:rgba(0,255,136,0.25);box-shadow:0 10px 32px rgba(0,255,136,0.07)}
+.cp::before{background:radial-gradient(ellipse at top right,rgba(255,60,172,0.06),transparent 60%)}
+.cp::after{background:var(--pink)}
+.cp:hover{border-color:rgba(255,60,172,0.25);box-shadow:0 10px 32px rgba(255,60,172,0.07)}
+.pico{min-width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;position:relative;z-index:1;transition:transform .3s}
+.pcard:hover .pico{transform:scale(1.1) rotate(-5deg)}
+.cg .pico{background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.18)}
+.cc .pico{background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.16)}
+.cv .pico{background:rgba(180,78,255,0.06);border:1px solid rgba(180,78,255,0.16)}
+.cgr .pico{background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.16)}
+.cp .pico{background:rgba(255,60,172,0.06);border:1px solid rgba(255,60,172,0.16)}
+.pbody{flex:1;position:relative;z-index:1}
+.plbl{font-size:.64rem;font-weight:700;letter-spacing:2px;margin-bottom:.3rem;opacity:.65}
+.cg .plbl{color:var(--gold)}.cc .plbl{color:var(--cyan)}.cv .plbl{color:var(--violet)}.cgr .plbl{color:var(--green)}.cp .plbl{color:var(--pink)}
+.ptit{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+.pdesc{font-size:.8rem;color:var(--text2);line-height:1.7}
+.parr{position:absolute;top:1.3rem;left:1.3rem;font-size:.95rem;opacity:.25;transition:all .3s}
+.pcard:hover .parr{opacity:.8;transform:translate(-3px,-3px)}
+
+/* ── SLIDE OVERLAY ── */
+.slover{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,5,15,0.93);backdrop-filter:blur(14px);overflow-y:auto;align-items:flex-start;justify-content:center;padding:2rem 1rem}
+.slover.on{display:flex}
+.slbox{background:linear-gradient(160deg,#0d1628,#0e1930,#12102a);border:1px solid rgba(180,78,255,0.2);border-radius:26px;max-width:760px;width:100%;position:relative;animation:slIn .4s cubic-bezier(.34,1.56,.64,1);margin:auto;overflow:hidden}
+@keyframes slIn{from{opacity:0;transform:translateY(36px) scale(.94)}}
+.sltop{padding:2.5rem 2.5rem 1.8rem;border-bottom:1px solid rgba(255,255,255,0.06);position:relative}
+.slclose{position:absolute;top:1.1rem;left:1.1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:var(--text2);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .2s}
+.slclose:hover{background:rgba(255,255,255,0.1);color:var(--text)}
+.slico{font-size:3.2rem;margin-bottom:.9rem;display:block}
+.sltag{display:inline-block;font-size:.67rem;font-weight:700;letter-spacing:2px;padding:3px 13px;border-radius:50px;margin-bottom:.7rem}
+.sltitle{font-size:1.65rem;font-weight:900;margin-bottom:.65rem}
+.slintro{color:var(--text2);font-size:.9rem;line-height:1.9}
+.slbody{padding:1.8rem 2.5rem 2.2rem}
+.slsec{margin-bottom:1.6rem}
+.slsech{display:flex;align-items:center;gap:9px;font-size:.95rem;font-weight:800;margin-bottom:.9rem;padding-bottom:.55rem;border-bottom:1px solid rgba(255,255,255,0.05)}
+.slpts{display:flex;flex-direction:column;gap:.6rem}
+.slpt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.045);border-radius:10px;font-size:.85rem;line-height:1.7;transition:background .2s}
+.slpt:hover{background:rgba(255,255,255,0.05)}
+.slptd{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.sltools{display:flex;flex-wrap:wrap;gap:7px}
+.sltool{padding:5px 13px;border-radius:7px;font-size:.78rem;font-weight:600}
+
+/* ── MODAL ── */
+.mover{display:none;position:fixed;inset:0;z-index:9500;background:rgba(2,6,16,0.88);backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:1rem}
+.mover.on{display:flex}
+.modal{background:linear-gradient(135deg,#0e1930,#111e38);border:1px solid rgba(34,158,217,0.25);border-radius:22px;padding:2.3rem;max-width:490px;width:100%;position:relative;animation:mIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mIn{from{opacity:0;transform:scale(.8) translateY(22px)}}
+.mcls{position:absolute;top:.9rem;left:.9rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:var(--text2);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .2s}
+.mcls:hover{background:rgba(255,255,255,0.1);color:var(--text)}
+.modal h3{font-size:1.25rem;font-weight:800;margin-bottom:.7rem}
+.modal>p{color:var(--text2);font-size:.88rem;line-height:1.85;margin-bottom:1.4rem}
+.mfs{display:flex;flex-direction:column;gap:8px;margin-bottom:1.4rem}
+.mf{display:flex;align-items:center;gap:9px;padding:9px 13px;background:rgba(34,158,217,0.05);border:1px solid rgba(34,158,217,0.1);border-radius:9px;font-size:.84rem}
+
+/* ── YOUTUBE ── */
+.yt-add-form{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;background:rgba(255,51,51,0.04);border:1px solid rgba(255,51,51,0.15);border-radius:14px;padding:1.1rem 1.4rem}
+.yt-add-form .bk-inp{flex:1;min-width:200px}
+.yt-addbtn{background:linear-gradient(135deg,#ff3333,#cc2222);color:#fff;border:none;border-radius:9px;padding:10px 20px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;display:flex;align-items:center;gap:7px;transition:all .25s;white-space:nowrap;flex-shrink:0}
+.yt-addbtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,51,51,0.4)}
+.yt-unlock-btn{background:transparent;border:1px solid rgba(255,51,51,0.25);color:rgba(255,100,100,0.7);border-radius:8px;padding:7px 18px;font-size:.78rem;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;transition:all .2s}
+.yt-unlock-btn:hover{border-color:rgba(255,51,51,0.5);color:#ff5555}
+
+/* Featured (active) player */
+.yt-player-wrap{background:#000;border-radius:18px;overflow:hidden;margin-bottom:1.4rem;position:relative;display:none}
+.yt-player-wrap.active{display:block;animation:ytFadeIn .35s ease}
+@keyframes ytFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.yt-player-inner{position:relative;aspect-ratio:16/9}
+.yt-player-inner iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-player-bar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:rgba(255,255,255,0.04)}
+.yt-player-title{font-size:.9rem;font-weight:700;color:#fff;flex:1}
+.yt-player-cls{background:rgba(255,255,255,0.1);border:none;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.yt-player-cls:hover{background:rgba(255,51,51,0.6)}
+
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.yt-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,0.05);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .3s;position:relative}
+.yt-card.playing{border-color:rgba(255,51,51,0.6);box-shadow:0 0 0 2px rgba(255,51,51,0.25)}
+.yt-card:hover{transform:translateY(-5px);border-color:rgba(255,51,51,0.28);box-shadow:0 12px 32px rgba(255,51,51,0.09)}
+.yt-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.yt-card:hover .yt-thumb img,.yt-card.playing .yt-thumb img{transform:scale(1.04)}
+.yt-play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+.yt-card.playing .yt-play-btn{opacity:.5}
+.yt-play-btn::before{content:'';width:48px;height:48px;border-radius:50%;background:rgba(255,0,0,0.88);display:block;transition:transform .25s;box-shadow:0 4px 18px rgba(255,0,0,0.45)}
+.yt-play-icon{position:absolute;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:18px solid white;margin-left:4px}
+.yt-card:hover .yt-play-btn::before{transform:scale(1.1)}
+.yt-card-body{padding:.75rem .9rem}
+.yt-card-title{font-size:.82rem;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-now{font-size:.68rem;color:#ff5555;font-weight:700;margin-bottom:.2rem;display:none}
+.yt-card.playing .yt-now{display:block}
+.yt-card-del{position:absolute;top:6px;left:6px;width:24px;height:24px;background:rgba(200,0,0,0.9);border:none;border-radius:50%;color:#fff;font-size:.68rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:2}
+.yt-card:hover .yt-card-del.vis{opacity:1}
+.yt-thumb-link{display:block;text-decoration:none}
+.yt-nothumb{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#180000,#260606);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.yt-nothumb-lbl{font-size:.72rem;color:rgba(255,120,120,0.75);font-family:'Noto Kufi Arabic',sans-serif}
+.yt-thumb-upload-btn{position:absolute;bottom:48px;left:7px;background:rgba(200,0,0,0.9);border:none;color:#fff;border-radius:7px;padding:5px 10px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;display:flex;align-items:center;gap:5px;opacity:0;transition:opacity .2s;z-index:3}
+.yt-card:hover .yt-thumb-upload-btn{opacity:1}
+.yt-empty{text-align:center;padding:3rem;color:var(--text3);font-size:.9rem;grid-column:1/-1}
+@media(max-width:600px){.yt-grid{grid-template-columns:1fr 1fr}.yt-add-form{flex-direction:column}}
+
+/* ── TELEGRAM CHANNELS ── */
+.tgc-add-form{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;background:rgba(34,158,217,0.04);border:1px solid rgba(34,158,217,0.15);border-radius:14px;padding:1.1rem 1.4rem}
+.tgc-add-form .bk-inp{flex:1;min-width:180px}
+.tgc-addbtn{background:linear-gradient(135deg,#229ED9,#1a7daa);color:#fff;border:none;border-radius:9px;padding:10px 20px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;display:flex;align-items:center;gap:7px;transition:all .25s;white-space:nowrap;flex-shrink:0}
+.tgc-addbtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(34,158,217,0.4)}
+.tgc-unlock-btn{background:transparent;border:1px solid rgba(34,158,217,0.25);color:rgba(100,180,217,0.8);border-radius:8px;padding:7px 18px;font-size:.78rem;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;transition:all .2s}
+.tgc-unlock-btn:hover{border-color:rgba(34,158,217,0.55);color:#229ED9}
+.tgc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+.tgc-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(34,158,217,0.12);border-radius:16px;padding:1.4rem;position:relative;transition:all .3s;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:.7rem}
+.tgc-card:hover{transform:translateY(-5px);border-color:rgba(34,158,217,0.35);box-shadow:0 12px 32px rgba(34,158,217,0.1)}
+.tgc-card::before{content:'';position:absolute;top:0;right:0;bottom:0;width:3px;background:linear-gradient(180deg,#229ED9,rgba(34,158,217,0));border-radius:0 16px 16px 0;box-shadow:0 0 10px rgba(34,158,217,0.4)}
+.tgc-img-wrap{position:relative;width:60px;height:60px;flex-shrink:0}
+.tgc-img-wrap::before{content:'';position:absolute;inset:-2px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#1a5580);z-index:0}
+.tgc-img-wrap::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--card);z-index:1}
+.tgc-avatar{position:absolute;inset:2px;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,158,217,0.2),rgba(26,93,128,0.2));overflow:hidden}
+.tgc-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.tgc-avatar span{font-size:1.3rem;font-weight:800;color:#229ED9}
+.tgc-top{display:flex;align-items:center;gap:1rem}
+.tgc-info{flex:1;min-width:0}
+.tgc-name{font-size:.95rem;font-weight:700;margin-bottom:.2rem}
+.tgc-desc{font-size:.78rem;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tgc-join{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#229ED9,#1a7daa);color:#fff;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;transition:all .25s;box-shadow:0 3px 12px rgba(34,158,217,0.28);align-self:flex-start}
+.tgc-card:hover .tgc-join{box-shadow:0 6px 20px rgba(34,158,217,0.45);transform:translateY(-1px)}
+.tgc-del{position:absolute;top:8px;left:8px;background:rgba(255,60,60,0.85);border:none;border-radius:50%;width:24px;height:24px;color:#fff;font-size:.68rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:4}
+.tgc-card:hover .tgc-del{opacity:1}
+.tgc-upload-btn{position:absolute;bottom:8px;left:8px;background:rgba(34,158,217,0.85);border:none;color:#fff;border-radius:7px;padding:4px 9px;font-size:.68rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;display:flex;align-items:center;gap:4px;opacity:0;transition:opacity .2s;z-index:4}
+.tgc-card:hover .tgc-upload-btn{opacity:1}
+.tgc-empty{text-align:center;padding:3rem;color:var(--text3);font-size:.9rem;grid-column:1/-1}
+@media(max-width:600px){.tgc-grid{grid-template-columns:1fr}.tgc-add-form{flex-direction:column}}
+
+/* ── TGC OWN CARD ── */
+.tgc-own-wrap{display:flex;justify-content:center;margin-bottom:2.5rem}
+.tgc-own-card{background:linear-gradient(135deg,#06182e,#091f35);border:1px solid rgba(34,158,217,0.3);border-radius:22px;padding:2rem 2.5rem;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);text-align:center;max-width:360px;width:100%;position:relative;overflow:hidden;transition:all .35s;box-shadow:0 0 0 1px rgba(34,158,217,0.15),0 16px 48px rgba(34,158,217,0.08)}
+.tgc-own-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(34,158,217,0.08),transparent 60%)}
+.tgc-own-card:hover{transform:translateY(-6px);box-shadow:0 0 0 2px rgba(34,158,217,0.4),0 24px 60px rgba(34,158,217,0.18)}
+.tgc-own-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#229ED9,#1a7daa);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:2px;padding:3px 14px;border-radius:50px;box-shadow:0 4px 14px rgba(34,158,217,0.4);white-space:nowrap}
+.tgc-own-ico{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#1a7daa);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;box-shadow:0 6px 20px rgba(34,158,217,0.4);flex-shrink:0}
+.tgc-own-name{font-size:1rem;font-weight:800;margin-bottom:.25rem}
+.tgc-own-handle{font-size:.78rem;color:rgba(34,158,217,0.85);font-weight:600;margin-bottom:.7rem}
+.tgc-own-desc{font-size:.8rem;color:var(--text2);line-height:1.7;margin-bottom:1.2rem}
+.tgc-own-join{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#229ED9,#1a7daa);color:#fff;padding:10px 26px;border-radius:50px;font-size:.85rem;font-weight:800;box-shadow:0 5px 18px rgba(34,158,217,0.35);transition:all .3s}
+.tgc-own-card:hover .tgc-own-join{transform:scale(1.05);box-shadow:0 8px 26px rgba(34,158,217,0.55)}
+
+/* ── SOFTWARE DOWNLOAD ── */
+.sw-add-form{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;background:rgba(180,78,255,0.04);border:1px solid rgba(180,78,255,0.15);border-radius:14px;padding:1.1rem 1.4rem}
+.sw-add-form .bk-inp{flex:1;min-width:160px}
+.sw-addbtn{background:linear-gradient(135deg,var(--violet),#8a2be2);color:#fff;border:none;border-radius:9px;padding:10px 20px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;transition:all .25s;white-space:nowrap;flex-shrink:0}
+.sw-addbtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(180,78,255,0.4)}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem}
+.sw-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(180,78,255,0.12);border-radius:16px;padding:1.4rem;position:relative;transition:all .3s;display:flex;flex-direction:column;gap:.7rem}
+.sw-card:hover{transform:translateY(-5px);border-color:rgba(180,78,255,0.32);box-shadow:0 12px 32px rgba(180,78,255,0.09)}
+.sw-card::before{content:'';position:absolute;top:0;right:0;left:0;height:2.5px;background:linear-gradient(90deg,transparent,var(--violet),transparent);border-radius:16px 16px 0 0;opacity:0;transition:opacity .3s}
+.sw-card:hover::before{opacity:1}
+.sw-top{display:flex;align-items:center;gap:.9rem}
+.sw-icon{width:48px;height:48px;border-radius:12px;background:rgba(180,78,255,0.1);border:1px solid rgba(180,78,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.sw-info{flex:1;min-width:0}
+.sw-name{font-size:.95rem;font-weight:700}
+.sw-ver{font-size:.72rem;color:var(--text3);margin-top:2px}
+.sw-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.sw-cat{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:50px;background:rgba(180,78,255,0.08);border:1px solid rgba(180,78,255,0.18);color:var(--violet)}
+.sw-dl-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--violet),#8a2be2);color:#fff;border:none;border-radius:9px;padding:10px;font-size:.84rem;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;text-decoration:none;transition:all .25s;box-shadow:0 3px 12px rgba(180,78,255,0.28)}
+.sw-dl-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(180,78,255,0.45)}
+.sw-del{position:absolute;top:8px;left:8px;background:rgba(255,60,60,0.88);border:none;border-radius:50%;width:24px;height:24px;color:#fff;font-size:.68rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:2}
+.sw-card:hover .sw-del{opacity:1}
+.sw-empty{text-align:center;padding:3rem;color:var(--text3);font-size:.9rem;grid-column:1/-1}
+@media(max-width:600px){.sw-grid{grid-template-columns:1fr}.sw-add-form{flex-direction:column}}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid rgba(245,166,35,0.08);padding:2.8rem 2rem;text-align:center;position:relative;overflow:hidden}
+footer::before{content:'';position:absolute;top:0;right:0;left:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:var(--ng)}
+.flogo{font-size:1.5rem;font-weight:800;color:var(--gold);text-shadow:var(--ng);margin-bottom:.45rem}
+.fsub{color:var(--text3);font-size:.8rem;margin-bottom:1.4rem}
+.flinks{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.4rem}
+.flinks a{color:var(--text2);text-decoration:none;font-size:.8rem;transition:all .2s;padding:5px 13px;border-radius:6px;border:1px solid transparent}
+.flinks a:hover{color:var(--cyan);border-color:rgba(0,229,255,0.18)}
+.fcopy{color:var(--text3);font-size:.73rem}
+
+/* ── ANIMATIONS ── */
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fdn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nlinks{display:none}
+  .nlinks.op{display:flex;flex-direction:column;position:fixed;top:var(--nav-h);right:0;left:0;background:rgba(5,12,26,0.97);backdrop-filter:blur(20px);padding:1.4rem 2rem;border-bottom:1px solid var(--border);gap:1.1rem;z-index:8999}
+  .ham{display:flex}
+  .abg,.tgwrap{grid-template-columns:1fr}
+  .hstats{gap:1.4rem;bottom:.8rem}
+  .sec,.inner{padding-left:1.1rem;padding-right:1.1rem}
+  .hbtns{flex-direction:column;align-items:center}
+  .bn{width:100%;max-width:290px;justify-content:center}
+  .parr{display:none}
+  .ctrl-group{gap:0}
+  .sltop,.slbody{padding-left:1.3rem;padding-right:1.3rem}
+}
+
+</style>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">م. <span>زانا</span></div>
+  <ul class="nlinks" id="nlinks">
+    <li><a href="#hero" data-t="nav_home">سەرەتا</a></li>
+    <li><a href="#instagram" data-t="nav_ig">ئینستاگرام</a></li>
+    <li><a href="#tg" data-t="nav_tg">تیلیگرام</a></li>
+    <li><a href="#info" data-t="nav_info">زانیاری</a></li>
+    <li><a href="#books" data-t="nav_books">پەرتووک</a></li>
+    <li><a href="#paychen" data-t="nav_links">پەیچێن</a></li>
+    <li><a href="#youtube" style="color:#ff5555">▶ يوتيوب</a></li>
+    <li><a href="#tgchannels" style="color:#229ED9">✈️ کەناڵەکان</a></li>
+    <li><a href="#software" style="color:var(--violet)">⚙️ سۆفتویەر</a></li>
+  </ul>
+  <div class="nright">
+    <div class="ctrl-group">
+      <div class="lang-sw">
+        <button class="lbtn on" onclick="setLang('ku')">ک</button>
+        <button class="lbtn" onclick="setLang('ar')">ع</button>
+        <button class="lbtn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="ctrl-divider"></div>
+      <div class="theme-sw">
+        <button class="tbtn t1 on" onclick="setTheme(1)" title="Gold & Cyan"></button>
+        <button class="tbtn t2"   onclick="setTheme(2)" title="Purple Neon"></button>
+        <button class="tbtn t3"   onclick="setTheme(3)" title="Green Matrix"></button>
+        <button class="tbtn t4"   onclick="setTheme(4)" title="Sunset Red"></button>
+      </div>
+      <div class="ctrl-divider"></div>
+      <button class="mbtn" onclick="toggleMode()"><span id="mico">🌙</span></button>
+    </div>
+    <div class="ham" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hgrid"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="scanline"></div>
+  <div class="ficons" id="ficons"></div>
+  <div class="hcont">
+    <div class="hbadge" data-t="hero_badge">⚡ ئەندازیاری شارستانی · Civil Engineering</div>
+    <h1 class="hname"><span class="hw">م. </span><span class="hg">زانا</span></h1>
+    <p class="hsub" data-t="hero_sub">ئەندازیار و مامۆستا — زانیاری ئەندازیاری بەزاراوی باشووری کوردستان</p>
+    <div class="hbtns">
+      <a href="https://t.me/civilengineering0001" target="_blank" class="bn bg" data-t="btn_tg">📲 بچۆ تیلیگرامم</a>
+      <a href="#books" class="bn bgh" data-t="btn_books">📚 پەرتووکەکان</a>
+    </div>
+  </div>
+  <div class="hstats">
+    <div class="hst"><div class="hsn">5+</div><div class="hsl" data-t="st_exp">ساڵی ئەزموون</div></div>
+    <div class="hst"><div class="hsn">200+</div><div class="hsl" data-t="st_proj">تاقمی پرۆژە</div></div>
+    <div class="hst"><div class="hsn">50+</div><div class="hsl" data-t="st_books">پەرتووکی ئەندازیاری</div></div>
+    <div class="hst"><div class="hsn">1K+</div><div class="hsl" data-t="st_tg">خوێندکاری تیلیگرام</div></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<div id="instagram" class="sfull" style="padding:5rem 0;background:var(--bg)">
+  <div class="inner">
+    <div class="shdr rv">
+      <div class="stag" style="color:#ee2a7b;background:rgba(238,42,123,0.07);border-color:rgba(238,42,123,0.18)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ee2a7b" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span data-t="ig_tag">ئینستاگرام</span>
+      </div>
+      <h2 class="stitle" data-t="ig_title">پەیجەکانی ئینستاگرام</h2>
+      <div class="slines">
+        <div class="sl" style="background:linear-gradient(90deg,transparent,#ee2a7b)"></div>
+        <div class="sdot" style="background:#ee2a7b;box-shadow:0 0 8px rgba(238,42,123,0.8),0 0 18px rgba(238,42,123,0.35)"></div>
+        <div class="sl r" style="background:linear-gradient(90deg,#ee2a7b,transparent)"></div>
+      </div>
+    </div>
+    <div class="igown rv" id="igown"></div>
+    <div class="ig-admin-bar" id="igAdminBar" style="display:none;text-align:center;margin-bottom:1.5rem">
+      <button class="ig-export-btn" onclick="exportSite()">💾 <span>فایلەکە پاشەکەوت بکە — بۆ هەمیشە</span></button>
+      <div style="font-size:.74rem;color:#7a98c8;margin-top:.5rem">دوای ئەپلۆدکردنی وێنەکان، کلیک بکە فایلی نوێ دانلۆد بکە و بیده‌خەرخانەکەت</div>
+    </div>
+    <div class="iggrid rv" id="iggrid"></div>
+  </div>
+</div>
+
+<!-- TELEGRAM -->
+<section id="tg" class="sec">
+  <div class="shdr rv">
+    <div class="stag" data-t="tg_tag">✈️ تیلیگرام</div>
+    <h2 class="stitle" data-t="tg_title">کەناڵی تیلیگرام</h2>
+    <div class="slines"><div class="sl"></div><div class="sdot"></div><div class="sl r"></div></div>
+  </div>
+  <div class="tgwrap rv">
+    <div>
+      <div class="tgico">📡</div>
+      <h3>@civilengineering0001</h3>
+      <p data-t="tg_desc">لە کەناڵی تیلیگرامم دەتوانی زانیاری و فایلی ئەندازیاری بدۆزیتەوە. بەردەوامم لە بڵاوکردنەوەی بابەتی سەرنجڕاکێش بۆ ئەندازیارانی نوێ.</p>
+      <a href="https://t.me/civilengineering0001" target="_blank" class="btg" data-t="tg_btn">✈️ بچۆ کەناڵەکەم</a>
+    </div>
+    <div class="tgfs">
+      <div class="tgf" onclick="openModal()"><div class="tgfi">📄</div><div><div class="tgft" data-t="tf1t">فایلی PDF ئەندازیاری</div><div class="tgfs2" data-t="tf1s">فایلی خوێندن و فێرکاری بۆ ئەندازیاران</div></div></div>
+      <div class="tgf" onclick="openModal()"><div class="tgfi">🎓</div><div><div class="tgft" data-t="tf2t">خولی فێرکاری</div><div class="tgfs2" data-t="tf2s">وانە و تیوری ئەندازیاری بەزمانی کوردی</div></div></div>
+      <div class="tgf" onclick="openModal()"><div class="tgfi">🧮</div><div><div class="tgft" data-t="tf3t">پرۆژەی حیسابکردن</div><div class="tgfs2" data-t="tf3s">نمونەی حیساب و فۆرمیولی ئەندازیاری</div></div></div>
+      <div class="tgf" onclick="openModal()"><div class="tgfi">🏗️</div><div><div class="tgft" data-t="tf4t">نەخشە و دیزاین</div><div class="tgfs2" data-t="tf4s">فایلی AutoCAD و ETABS و SAP2000</div></div></div>
+      <div class="tgf" onclick="openModal()"><div class="tgfi">📰</div><div><div class="tgft" data-t="tf5t">نوێترین نووسراوی ئەندازیاری</div><div class="tgfs2" data-t="tf5s">بابەتی نوێ و تازە ڕووی ئەندازیاری</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO FIELDS -->
+<div id="info" class="salt sfull">
+  <div class="inner">
+    <div class="shdr rv">
+      <div class="stag" data-t="info_tag">🔬 زانیاری</div>
+      <h2 class="stitle" data-t="info_title">بوارەکانی ئەندازیاری</h2>
+      <div class="slines"><div class="sl"></div><div class="sdot"></div><div class="sl r"></div></div>
+    </div>
+    <div class="icgrid">
+      <div class="icard rv" onclick="openSlide(0)"><div class="icico">🏗️</div><h4 data-t="ic0h">ئەندازیاری بینا</h4><p data-t="ic0p">دیزاین و حیسابکردنی بینا بە ڕێپێچی ASCE، ACI، و Euro Code.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+      <div class="icard rv" onclick="openSlide(1)"><div class="icico">🌉</div><h4 data-t="ic1h">ئەندازیاری پرد</h4><p data-t="ic1p">جۆرەکانی پرد، ئەومورەی بارگرانی، و شێوازی ئاڵوگۆڕ.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+      <div class="icard rv" onclick="openSlide(2)"><div class="icico">🛣️</div><h4 data-t="ic2h">ئەندازیاری ڕێگا</h4><p data-t="ic2p">دیزاینی ڕێگاکان، قاچی ئاسفاڵت، گۆشەکردن، و سیستەمی ئاواوەی ئاو.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+      <div class="icard rv" onclick="openSlide(3)"><div class="icico">💧</div><h4 data-t="ic3h">ئەندازیاری ئاو</h4><p data-t="ic3p">بەڕێوەبردنی ئاو، مەجرا، ئامێرەکانی پووڵکردن، و سیستەمی ئاو.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+      <div class="icard rv" onclick="openSlide(4)"><div class="icico">🧱</div><h4 data-t="ic4h">موادی بینا</h4><p data-t="ic4p">خوێندنی تونە، دەمیر، بەستەری تیرچە، و تاقیکردنەوەی مواد.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+      <div class="icard rv" onclick="openSlide(5)"><div class="icico">📐</div><h4 data-t="ic5h">نەخشەکێشی ئەندازیاری</h4><p data-t="ic5p">فێربووی AutoCAD 2D و 3D، Revit، و Archicad بۆ کێشانی نەخشە.</p><div class="icmore" data-t="icmore">زیاتر بزانە ←</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKS -->
+<section id="books" class="sec">
+  <div class="shdr rv">
+    <div class="stag" data-t="bk_tag">📚 پەرتووک</div>
+    <h2 class="stitle" data-t="bk_title">پەرتووکخانەی ئەندازیاری</h2>
+    <div class="slines"><div class="sl"></div><div class="sdot"></div><div class="sl r"></div></div>
+  </div>
+  <!-- Big single card -->
+  <div class="bk-bigcard rv" onclick="openBooks()">
+    <div class="bk-bigcard-left">
+      <div class="bk-bigcard-ico">📚</div>
+      <div>
+        <div class="bk-bigcard-title" data-t="bk_title">پەرتووکخانەی ئەندازیاری</div>
+        <div class="bk-bigcard-sub"><span id="bkCount">0</span> <span data-t="bk_count">پەرتووک</span></div>
+      </div>
+    </div>
+    <div class="bk-bigcard-right">
+      <div class="bk-bigcard-preview" id="bkPreview"></div>
+      <div class="bk-bigcard-arrow">←</div>
+    </div>
+    <div class="bk-bigcard-shine"></div>
+  </div>
+</section>
+
+<!-- BOOKS PANEL -->
+<div class="bkpanel-over" id="bkpanelOver" onclick="closeBkOut(event)">
+  <div class="bkpanel" id="bkpanel">
+
+    <!-- VIEW: Home — list of all users -->
+    <div id="bkHome">
+      <div class="bkpanel-hdr">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-size:1.8rem">📚</span>
+          <div>
+            <div style="font-size:1.1rem;font-weight:800">پەرتووکخانەی ئەندازیاری</div>
+            <div style="font-size:.75rem;color:var(--text3);margin-top:2px">هەر کەسێک پەرتووکخانەی خۆی هەیە</div>
+          </div>
+        </div>
+        <button class="bkpanel-cls" onclick="closeBooks()">✕</button>
+      </div>
+      <div style="padding:1.4rem 2rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <button class="bk-addbtn" style="width:100%;justify-content:center;font-size:.9rem" onclick="showCreateUser()">
+          <span>+</span> دروستکردنی پەرتووکخانەی کەسی
+        </button>
+      </div>
+      <div class="bkpanel-grid" id="bkUserGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    </div>
+
+    <!-- VIEW: Create user -->
+    <div id="bkCreate" style="display:none">
+      <div class="bkpanel-hdr">
+        <div style="font-size:1rem;font-weight:800">➕ پەرتووکخانەی نوێ</div>
+        <button class="bkpanel-cls" onclick="bkView('bkHome')">←</button>
+      </div>
+      <div style="padding:2rem;display:flex;flex-direction:column;gap:1rem;max-width:400px;margin:0 auto">
+        <input type="text" id="cuName" class="bk-inp" placeholder="ناوت بنووسە...">
+        <input type="password" id="cuPass" class="bk-inp" placeholder="پاسووردی خۆت دابنێ...">
+        <input type="password" id="cuPass2" class="bk-inp" placeholder="پاسووردەکە دووبارە بنووسە...">
+        <div id="cuErr" style="color:#ff4444;font-size:.78rem;min-height:1em;text-align:center"></div>
+        <button class="bk-addbtn" style="justify-content:center" onclick="createUser()">دروستکردن</button>
+      </div>
+    </div>
+
+    <!-- VIEW: Login to user's library -->
+    <div id="bkLogin" style="display:none">
+      <div class="bkpanel-hdr">
+        <div style="font-size:1rem;font-weight:800" id="bkLoginTitle">📚 پەرتووکخانە</div>
+        <button class="bkpanel-cls" onclick="bkView('bkHome')">←</button>
+      </div>
+      <div style="padding:2rem;display:flex;flex-direction:column;gap:1rem;max-width:380px;margin:0 auto;text-align:center">
+        <div id="bkLoginAvatar" style="font-size:3rem">👤</div>
+        <div id="bkLoginSub" style="font-size:.82rem;color:var(--text2)">بۆ زیادکردن یان سڕینەوەی پەرتووک، پاسوورد داخل بکە</div>
+        <div style="display:flex;gap:.7rem">
+          <input type="password" id="liPass" class="bk-inp" placeholder="پاسوورد..." style="flex:1" onkeydown="if(event.key==='Enter')loginUser()">
+          <button class="bk-addbtn" style="white-space:nowrap" onclick="loginUser()">داخل بوون</button>
+        </div>
+        <div id="liErr" style="color:#ff4444;font-size:.78rem;min-height:1em"></div>
+        <button onclick="viewUserBooks(bkCurrent,false)" style="background:transparent;border:none;color:var(--cyan);cursor:pointer;font-size:.8rem;font-family:'Noto Kufi Arabic',sans-serif">تەنها بینین (بەبێ دەسکاری)</button>
+      </div>
+    </div>
+
+    <!-- VIEW: User's book library -->
+    <div id="bkUserLib" style="display:none">
+      <div class="bkpanel-hdr">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div id="bkLibAvatar" style="font-size:1.6rem">📚</div>
+          <div>
+            <div id="bkLibName" style="font-size:1rem;font-weight:800"></div>
+            <div id="bkLibCount" style="font-size:.74rem;color:var(--text3)"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <button id="bkLibDelBtn" style="display:none;background:rgba(255,60,60,0.15);border:1px solid rgba(255,60,60,0.3);color:#ff6060;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.75rem;font-family:'Noto Kufi Arabic',sans-serif" onclick="deleteUser()">سڕینەوەی پەرتووکخانە</button>
+          <button class="bkpanel-cls" onclick="bkView('bkHome')">←</button>
+        </div>
+      </div>
+      <!-- Add form (only when logged in as editor) -->
+      <div class="bkadd-wrap" id="bkAddForm" style="display:none">
+        <div class="bkadd-form">
+          <div class="bkadd-img-wrap" onclick="document.getElementById('bkImgInput').click()">
+            <div class="bkadd-img-preview" id="bkImgPreview">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+          </div>
+          <input type="file" id="bkImgInput" accept="image/*" style="display:none" onchange="previewBkImg(this)">
+          <div class="bkadd-fields">
+            <input type="text" id="bkNameInput" class="bk-inp" placeholder="ناوی پەرتووک...">
+            <input type="text" id="bkAuthInput" class="bk-inp" placeholder="ناوی نووسەر...">
+            <input type="text" id="bkLinkInput" class="bk-inp" placeholder="لینکی دانلۆد (https://...)">
+            <button class="bk-addbtn" onclick="addBook()"><span>+</span> زیادکردن</button>
+          </div>
+        </div>
+      </div>
+      <div class="bkpanel-grid" id="bkpanelGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAYCHEN -->
+<div id="paychen" class="salt sfull">
+  <div class="inner">
+    <div class="shdr rv">
+      <div class="stag" data-t="pc_tag">🔗 پەیچێن</div>
+      <h2 class="stitle" data-t="pc_title">پەیچێن مفادار</h2>
+      <div class="slines"><div class="sl"></div><div class="sdot"></div><div class="sl r"></div></div>
+      <p style="color:var(--text2);font-size:.88rem;margin-top:1.1rem" data-t="pc_sub">کلیک لەسەر هەر کارتێک بکە بچیت بۆ ئەو سایتە</p>
+    </div>
+    <div class="pcgrid" id="pcgrid"></div>
+  </div>
+</div>
+
+<!-- YOUTUBE -->
+<section id="youtube" class="sec">
+  <div class="shdr rv">
+    <div class="stag" style="color:#ff3333;background:rgba(255,51,51,0.07);border-color:rgba(255,51,51,0.2)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="#ff3333"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.4 2.8 12 2.8 12 2.8s-4.4 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.5 12 21.5 12 21.5s4.4 0 6.8-.2c.6-.1 1.9-.1 3-1.2.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+      يوتيوب
+    </div>
+    <h2 class="stitle" data-t="yt_title">ڤیدیۆکانی ئەندازیاری</h2>
+    <div class="slines">
+      <div class="sl" style="background:linear-gradient(90deg,transparent,#ff3333)"></div>
+      <div class="sdot" style="background:#ff3333;box-shadow:0 0 8px rgba(255,51,51,0.8)"></div>
+      <div class="sl r" style="background:linear-gradient(90deg,#ff3333,transparent)"></div>
+    </div>
+  </div>
+
+  <!-- Admin add form -->
+  <div id="ytAdminBar" style="display:none;margin-bottom:1.5rem">
+    <div class="yt-add-form">
+      <input type="text" id="ytLinkInput" class="bk-inp" placeholder="لینکی یوتیوب دابنێ... (https://youtube.com/watch?v=...)">
+      <input type="text" id="ytTitleInput" class="bk-inp" placeholder="ناوی ڤیدیۆ (ئارەزوومەندانە)">
+      <button class="yt-addbtn" onclick="addYT()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.4 2.8 12 2.8 12 2.8s-4.4 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.5 12 21.5 12 21.5s4.4 0 6.8-.2c.6-.1 1.9-.1 3-1.2.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+        زیادکردن
+      </button>
+    </div>
+    <div id="ytAddErr" style="display:none;color:#ff5555;font-size:.78rem;margin-top:.5rem;padding-right:.5rem"></div>
+  </div>
+
+  <!-- Unlock button -->
+  <div id="ytUnlockBar" style="text-align:left;margin-bottom:1rem">
+    <button class="yt-unlock-btn" onclick="ytUnlock()">🔐 زیادکردنی ڤیدیۆ</button>
+  </div>
+
+  <!-- Videos grid -->
+  <div class="yt-grid rv" id="ytGrid"></div>
+</section>
+
+<!-- TELEGRAM CHANNELS -->
+<div id="tgchannels" class="salt sfull">
+  <div class="inner">
+    <div class="shdr rv">
+      <div class="stag" style="color:#229ED9;background:rgba(34,158,217,0.07);border-color:rgba(34,158,217,0.2)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.367l-2.969-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.967.192z"/></svg>
+        تیلیگرام
+      </div>
+      <h2 class="stitle">کەناڵ و گروپەکانی تیلیگرام</h2>
+      <div class="slines">
+        <div class="sl" style="background:linear-gradient(90deg,transparent,#229ED9)"></div>
+        <div class="sdot" style="background:#229ED9;box-shadow:0 0 8px rgba(34,158,217,0.8)"></div>
+        <div class="sl r" style="background:linear-gradient(90deg,#229ED9,transparent)"></div>
+      </div>
+    </div>
+
+    <!-- پەیجی خوم — تایبەت -->
+    <div class="tgc-own-wrap rv">
+      <a href="https://t.me/civilengineering0001" target="_blank" rel="noopener" class="tgc-own-card">
+        <div class="tgc-own-badge">⭐ کەناڵی خوم</div>
+        <div class="tgc-own-ico">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.367l-2.969-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.967.192z"/></svg>
+        </div>
+        <div class="tgc-own-name">م. زانا — ئەندازیاری شارستانی</div>
+        <div class="tgc-own-handle">@civilengineering0001</div>
+        <div class="tgc-own-desc">کەناڵی تایبەت بۆ بڵاوکردنەوەی زانیاری و فایلی ئەندازیاری بەزمانی کوردی</div>
+        <div class="tgc-own-join">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.367l-2.969-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.967.192z"/></svg>
+          بەشداربوون
+        </div>
+      </a>
+    </div>
+
+    <!-- Admin add form -->
+    <div id="tgcAdminBar" style="display:none;margin-bottom:1.5rem">
+      <div class="tgc-add-form">
+        <input type="text" id="tgcLinkInput" class="bk-inp" placeholder="لینکی تیلیگرام (https://t.me/...)">
+        <input type="text" id="tgcNameInput" class="bk-inp" placeholder="ناوی کەناڵ یان گروپ">
+        <input type="text" id="tgcDescInput" class="bk-inp" placeholder="کورتە (ئارەزوومەندانە)">
+        <button class="tgc-addbtn" onclick="addTGC()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.367l-2.969-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.967.192z"/></svg>
+          زیادکردن
+        </button>
+      </div>
+      <div id="tgcAddErr" style="display:none;color:#ff5555;font-size:.78rem;margin-top:.5rem;padding-right:.5rem"></div>
+    </div>
+
+    <!-- Unlock button -->
+    <div id="tgcUnlockBar" style="margin-bottom:1.2rem">
+      <button class="tgc-unlock-btn" onclick="tgcUnlock()">🔐 زیادکردنی کەناڵ/گروپ</button>
+    </div>
+
+    <!-- Channels grid -->
+    <div class="tgc-grid rv" id="tgcGrid"></div>
+  </div>
+</div>
+
+<!-- SOFTWARE DOWNLOAD -->
+<div id="software" class="salt sfull">
+  <div class="inner">
+    <div class="shdr rv">
+      <div class="stag" style="color:var(--violet);background:rgba(180,78,255,0.07);border-color:rgba(180,78,255,0.2)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M5 19.07A10 10 0 0 1 4.93 4.93"/><path d="M22.46 12A10.46 10.46 0 0 1 12 22.46"/><path d="M1.54 12A10.46 10.46 0 0 1 12 1.54"/></svg>
+        سۆفتویەر
+      </div>
+      <h2 class="stitle">دانلۆدی سۆفتویەری ئەندازیاری</h2>
+      <div class="slines"><div class="sl" style="background:linear-gradient(90deg,transparent,var(--violet))"></div><div class="sdot" style="background:var(--violet);box-shadow:var(--nv)"></div><div class="sl r" style="background:linear-gradient(90deg,var(--violet),transparent)"></div></div>
+      <p style="color:var(--text2);font-size:.88rem;margin-top:1.1rem">کلیک لەسەر هەر کارتێک بکە بچیت بۆ پەیجی دانلۆد</p>
+    </div>
+
+    <!-- Admin add form -->
+    <div id="swAdminBar" style="display:none;margin-bottom:1.5rem">
+      <div class="sw-add-form">
+        <input type="text" id="swNameInput" class="bk-inp" placeholder="ناوی سۆفتویەر (AutoCAD 2024...)">
+        <input type="text" id="swLinkInput" class="bk-inp" placeholder="لینکی دانلۆد (https://...)">
+        <input type="text" id="swVerInput"  class="bk-inp" placeholder="ڤێرژن (2024, v23...)">
+        <select id="swCatInput" class="bk-inp" style="cursor:pointer">
+          <option value="cg">📐 دیزاین</option>
+          <option value="cv">🧮 ئەنالیز</option>
+          <option value="cc">🏗️ BIM</option>
+          <option value="cgr">🛣️ ڕێگا</option>
+          <option value="cp">💧 ئاو</option>
+          <option value="cg2">🔧 دیکە</option>
+        </select>
+        <button class="sw-addbtn" onclick="addSW()">+ زیادکردن</button>
+      </div>
+      <div id="swAddErr" style="display:none;color:#ff5555;font-size:.78rem;margin-top:.5rem"></div>
+    </div>
+    <div id="swUnlockBar" style="margin-bottom:1.2rem">
+      <button class="tgc-unlock-btn" style="border-color:rgba(180,78,255,0.25);color:rgba(180,120,255,0.8)" onclick="swUnlock()">🔐 زیادکردنی سۆفتویەر</button>
+    </div>
+
+    <div class="pcgrid rv" id="swGrid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">م. زانا</div>
+  <div class="fsub" data-t="ft_sub">ئەندازیار · تیلیگرام · ئینستاگرام</div>
+  <div class="flinks">
+    <a href="https://www.instagram.com/Eng_zana001" target="_blank" data-t="ft_ig">📸 ئینستاگرام</a>
+    <a href="https://t.me/civilengineering0001" target="_blank" data-t="ft_tg">✈️ تیلیگرام</a>
+    <a href="#hero" data-t="ft_top">⬆️ سەرەوە</a>
+  </div>
+  <div class="fcopy" data-t="ft_copy">© 2025 م. زانا — هەموو مافێک پارێزراوە</div>
+</footer>
+
+<!-- SLIDE OVERLAY -->
+<div class="slover" id="slover" onclick="closeSlideOut(event)">
+  <div class="slbox" id="slbox"></div>
+</div>
+
+<!-- MODAL -->
+<div class="mover" id="mover" onclick="closeMOut(event)">
+  <div class="modal">
+    <button class="mcls" onclick="closeModal()">✕</button>
+    <div style="font-size:2.4rem;margin-bottom:.9rem;filter:drop-shadow(0 0 10px rgba(34,158,217,0.65))">📡</div>
+    <h3 data-t="md_title">چی لە تیلیگرامم دایە؟</h3>
+    <p data-t="md_desc">کەناڵی <strong>@civilengineering0001</strong> جێگایەکی تایبەتە بۆ خوێندکاران و ئەندازیارانی نوێ.</p>
+    <div class="mfs">
+      <div class="mf" data-t="mf1">📄 فایلی PDF و کتێبی ئەندازیاری بەخۆڕایی</div>
+      <div class="mf" data-t="mf2">🎓 وانە و تیوری بەزمانی کوردی و عەرەبی</div>
+      <div class="mf" data-t="mf3">🧮 نمونەی حیسابی پرۆژەی ئەندازیاری</div>
+      <div class="mf" data-t="mf4">🏗️ فایلی AutoCAD و SAP2000 و ETABS</div>
+      <div class="mf" data-t="mf5">📰 نووسراوی زانستی نوێ</div>
+      <div class="mf" data-t="mf6">💬 گفتوگۆ و وەڵامدانەوەی پرسیار</div>
+    </div>
+    <a href="https://t.me/civilengineering0001" target="_blank" class="btg" style="width:100%;justify-content:center" data-t="tg_btn_now">✈️ بچۆ کەناڵەکەم ئێستا</a>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════
+//  TRANSLATIONS
+// ═══════════════════════════════
+const TR={
+ku:{
+  nav_home:'سەرەتا',nav_ig:'ئینستاگرام',nav_about:'دەربارەی',nav_tg:'تیلیگرام',
+  nav_info:'زانیاری',nav_books:'پەرتووک',nav_links:'پەیچێن',
+  mode_n:'شەو',mode_d:'ڕۆژ',
+  hero_badge:'⚡ ئەندازیاری شارستانی · Civil Engineering',
+  hero_sub:'ئەندازیار و مامۆستا — زانیاری ئەندازیاری بەزاراوی باشووری کوردستان',
+  btn_tg:'📲 بچۆ تیلیگرامم',btn_books:'📚 پەرتووکەکان',
+  st_exp:'ساڵی ئەزموون',st_proj:'تاقمی پرۆژە',st_books:'پەرتووکی ئەندازیاری',st_tg:'خوێندکاری تیلیگرام',
+  ig_tag:'ئینستاگرام',ig_title:'پەیجەکانی ئینستاگرام',
+  ig_own_badge:'⭐ پەیجی خوم',stat_f:'فۆڵۆوەر',stat_y:'ساڵ',stat_p:'پۆست',own_fol:'فۆڵۆو بکە',
+  ig_fol:'بەرچاو بگرە',
+  about_tag:'👤 دەربارەی',about_title:'کێم؟',
+  ab_h3:'م. زانا — ئەندازیاری شارستانی',
+  ab_p1:'سڵاو، ناوم <strong>زانا</strong>ە، ئەندازیاری شارستانیم. هەوڵدەدەم زانیاری و تیکنیکی ئەندازیاری بخەمە ئاستی خوێندکاران و ئەندازیارانی نوێ بەزمانی کوردی.',
+  ab_p2:'لە تیلیگرامم و ئینستاگرامم بەردەوامم لە بڵاوکردنەوەی بابەتی ئەندازیاری، پرۆژە، پەرتووک، و خولی فێرکاری.',
+  sk0:'🏗️ بینا',sk1:'🌉 پرد',sk2:'🛣️ ڕێگا',sk3:'💧 ئاو',sk4:'🧮 ژمێرکاری',
+  tg_tag:'✈️ تیلیگرام',tg_title:'کەناڵی تیلیگرام',
+  tg_desc:'لە کەناڵی تیلیگرامم دەتوانی زانیاری و فایلی ئەندازیاری بدۆزیتەوە. بەردەوامم لە بڵاوکردنەوەی بابەتی سەرنجڕاکێش بۆ ئەندازیارانی نوێ.',
+  tg_btn:'✈️ بچۆ کەناڵەکەم',tg_btn_now:'✈️ بچۆ کەناڵەکەم ئێستا',
+  tf1t:'فایلی PDF ئەندازیاری',tf1s:'فایلی خوێندن و فێرکاری بۆ ئەندازیاران',
+  tf2t:'خولی فێرکاری',tf2s:'وانە و تیوری ئەندازیاری بەزمانی کوردی',
+  tf3t:'پرۆژەی حیسابکردن',tf3s:'نمونەی حیساب و فۆرمیولی ئەندازیاری',
+  tf4t:'نەخشە و دیزاین',tf4s:'فایلی AutoCAD و ETABS و SAP2000',
+  tf5t:'نوێترین نووسراوی ئەندازیاری',tf5s:'بابەتی نوێ و تازە ڕووی ئەندازیاری',
+  info_tag:'🔬 زانیاری',info_title:'بوارەکانی ئەندازیاری',
+  ic0h:'ئەندازیاری بینا',ic0p:'دیزاین و حیسابکردنی بینا بە ڕێپێچی ASCE، ACI، و Euro Code.',
+  ic1h:'ئەندازیاری پرد',ic1p:'جۆرەکانی پرد، ئەومورەی بارگرانی، و شێوازی ئاڵوگۆڕ.',
+  ic2h:'ئەندازیاری ڕێگا',ic2p:'دیزاینی ڕێگاکان، قاچی ئاسفاڵت، گۆشەکردن، و سیستەمی ئاواوەی ئاو.',
+  ic3h:'ئەندازیاری ئاو',ic3p:'بەڕێوەبردنی ئاو، مەجرا، ئامێرەکانی پووڵکردن، و سیستەمی ئاو.',
+  ic4h:'موادی بینا',ic4p:'خوێندنی تونە، دەمیر، بەستەری تیرچە، و تاقیکردنەوەی مواد.',
+  ic5h:'نەخشەکێشی ئەندازیاری',ic5p:'فێربووی AutoCAD 2D و 3D، Revit، و Archicad بۆ کێشانی نەخشە.',
+  icmore:'زیاتر بزانە ←',
+  bk_tag:'📚 پەرتووک',bk_title:'پەرتووکخانەی ئەندازیاری',bk_count:'پەرتووک',
+  bk_cats:['ئەندازیاری بینا','ئەندازیاری ڕێگا','ئەندازیاری ئاو','موادی بینا','نەخشەکێشی','بیرکاری و فیزیک'],
+  pc_tag:'🔗 پەیچێن',pc_title:'پەیچێن مفادار',pc_sub:'کلیک لەسەر هەر کارتێک بکە بچیت بۆ ئەو سایتە',
+  pc_ds:['پلاتفۆرمی ئەندازیاری شارستانی — پرۆژە، فایل، و نووسراو بەخۆڕایی','ئامێری ئۆنلاینی ئەندازیاری بینا — حیسابی تیر و قووڵ','ژمێرکەری ئەندازیاری — تونە، باری، و فیزیک','پەرتووکخانەی ئەندازیاری — دانلۆدی بەخۆڕایی','خولی ئازادی دانشگای MIT — ئەندازیاری شارستانی','نووسراوی ئەکادیمی — ئەندازیاری شارستانی','ستاندەردەکانی ئەندازیاری ئەمریکی','نەخشەکێشی ئۆنلاین بەخۆڕایی — AutoCAD لە براوزەر'],
+  ft_sub:'ئەندازیار · تیلیگرام · ئینستاگرام',ft_ig:'📸 ئینستاگرام',ft_tg:'✈️ تیلیگرام',ft_top:'⬆️ سەرەوە',ft_copy:'© 2025 م. زانا — هەموو مافێک پارێزراوە',
+  md_title:'چی لە تیلیگرامم دایە؟',
+  md_desc:'کەناڵی <strong>@civilengineering0001</strong> جێگایەکی تایبەتە بۆ خوێندکاران و ئەندازیارانی نوێ.',
+  mf1:'📄 فایلی PDF و کتێبی ئەندازیاری بەخۆڕایی',mf2:'🎓 وانە و تیوری بەزمانی کوردی و عەرەبی',
+  mf3:'🧮 نمونەی حیسابی پرۆژەی ئەندازیاری',mf4:'🏗️ فایلی AutoCAD و SAP2000 و ETABS',
+  mf5:'📰 نووسراوی زانستی نوێ',mf6:'💬 گفتوگۆ و وەڵامدانەوەی پرسیار',
+  sl_soft:'سۆفتویەرو ئامێرەکان',
+  bk_add:'زیادکردن',bk_upload:'وێنە بار بکە',bk_empty:'هێشتا پەرتووکت زیاد نەکراوە',
+  yt_title:'ڤیدیۆکانی ئەندازیاری',
+},
+ar:{
+  nav_home:'الرئيسية',nav_ig:'إنستغرام',nav_about:'من أنا',nav_tg:'تلغرام',
+  nav_info:'مجالات',nav_books:'كتب',nav_links:'روابط',
+  mode_n:'ليل',mode_d:'نهار',
+  hero_badge:'⚡ الهندسة المدنية · Civil Engineering',
+  hero_sub:'مهندس ومدرّس — نشر المعرفة الهندسية باللغة الكردية',
+  btn_tg:'📲 انضم لتلغرام',btn_books:'📚 الكتب',
+  st_exp:'سنوات خبرة',st_proj:'مشروع منجز',st_books:'كتاب هندسي',st_tg:'طالب في تلغرام',
+  ig_tag:'إنستغرام',ig_title:'صفحات إنستغرام',
+  ig_own_badge:'⭐ صفحتي',stat_f:'متابع',stat_y:'سنة',stat_p:'منشور',own_fol:'تابع',
+  ig_fol:'تابع الصفحة',
+  about_tag:'👤 من أنا',about_title:'من أنا؟',
+  ab_h3:'م. زانا — مهندس مدني',
+  ab_p1:'مرحباً، اسمي <strong>زانا</strong>، مهندس مدني. أسعى لنشر المعرفة والتقنيات الهندسية للطلاب والمهندسين الجدد باللغة الكردية.',
+  ab_p2:'أنشر باستمرار عبر تلغرام وإنستغرام مواد هندسية، مشاريع، كتب، ودورات تعليمية.',
+  sk0:'🏗️ إنشاءات',sk1:'🌉 جسور',sk2:'🛣️ طرق',sk3:'💧 مياه',sk4:'🧮 حسابات',
+  tg_tag:'✈️ تلغرام',tg_title:'قناة تلغرام',
+  tg_desc:'في قناة تلغرام يمكنك إيجاد معلومات وملفات هندسية. أنشر باستمرار مواد مثيرة للمهندسين الجدد.',
+  tg_btn:'✈️ انضم للقناة',tg_btn_now:'✈️ انضم الآن',
+  tf1t:'ملفات PDF هندسية',tf1s:'ملفات للقراءة والتعلم للمهندسين',
+  tf2t:'دورات تدريبية',tf2s:'محاضرات ونظريات هندسية بالكردية',
+  tf3t:'مشاريع حسابية',tf3s:'نماذج حسابية ومعادلات هندسية',
+  tf4t:'رسومات وتصاميم',tf4s:'ملفات AutoCAD و ETABS و SAP2000',
+  tf5t:'أحدث الأبحاث الهندسية',tf5s:'مواضيع حديثة في الهندسة',
+  info_tag:'🔬 مجالات',info_title:'مجالات الهندسة',
+  ic0h:'هندسة الإنشاءات',ic0p:'تصميم وحساب الإنشاءات وفق ASCE وACI وEuro Code.',
+  ic1h:'هندسة الجسور',ic1p:'أنواع الجسور والأحمال وأنظمة التشييد.',
+  ic2h:'هندسة الطرق',ic2p:'تصميم الطرق وطبقات الأسفلت والتقاطعات وتصريف المياه.',
+  ic3h:'هندسة المياه',ic3p:'شبكات المياه والصرف الصحي ومحطات الضخ.',
+  ic4h:'مواد البناء',ic4p:'الخرسانة والحديد والاختبارات المعملية للمواد.',
+  ic5h:'الرسم الهندسي',ic5p:'AutoCAD 2D و3D وRevit وArchicad للرسم الهندسي.',
+  icmore:'اقرأ أكثر ←',
+  bk_tag:'📚 كتب',bk_title:'مكتبة الهندسة',bk_count:'كتاب',
+  bk_cats:['هندسة الإنشاءات','هندسة الطرق','هندسة المياه','مواد البناء','الرسم الهندسي','الرياضيات والفيزياء'],
+  pc_tag:'🔗 روابط',pc_title:'روابط مفيدة',pc_sub:'اضغط على أي بطاقة للانتقال للموقع',
+  pc_ds:['منصة الهندسة المدنية — مشاريع وملفات وأبحاث مجانية','أداة هندسة الإنشاءات أونلاين — حساب العوارض والأعمدة','حاسبة هندسية — خرسانة وأحمال وفيزياء','مكتبة كتب الهندسة — تحميل مجاني','دورات MIT المجانية — الهندسة المدنية والبيئية','أبحاث أكاديمية — الهندسة المدنية','معايير الهندسة الأمريكية ASCE','رسم هندسي أونلاين مجاني — AutoCAD في المتصفح'],
+  ft_sub:'مهندس · تلغرام · إنستغرام',ft_ig:'📸 إنستغرام',ft_tg:'✈️ تلغرام',ft_top:'⬆️ للأعلى',ft_copy:'© 2025 م. زانا — جميع الحقوق محفوظة',
+  md_title:'ماذا في قناة تلغرام؟',
+  md_desc:'قناة <strong>@civilengineering0001</strong> مكان متخصص للطلاب والمهندسين الجدد.',
+  mf1:'📄 ملفات PDF وكتب هندسية مجانية',mf2:'🎓 محاضرات ونظريات بالكردية والعربية',
+  mf3:'🧮 نماذج حسابية هندسية',mf4:'🏗️ ملفات AutoCAD وSAP2000 وETABS',
+  mf5:'📰 أحدث الأبحاث العلمية',mf6:'💬 نقاشات وإجابة الأسئلة',
+  sl_soft:'البرامج والأدوات',
+  bk_add:'إضافة',bk_upload:'رفع صورة',bk_empty:'لم تضف أي كتاب بعد',
+},
+en:{
+  nav_home:'Home',nav_ig:'Instagram',nav_about:'About',nav_tg:'Telegram',
+  nav_info:'Fields',nav_books:'Books',nav_links:'Links',
+  mode_n:'Night',mode_d:'Day',
+  hero_badge:'⚡ Civil Engineering · هندسة مدنية',
+  hero_sub:'Engineer & Educator — Sharing civil engineering knowledge in Kurdish',
+  btn_tg:'📲 Join Telegram',btn_books:'📚 Books',
+  st_exp:'Years Experience',st_proj:'Projects Done',st_books:'Engineering Books',st_tg:'Telegram Students',
+  ig_tag:'Instagram',ig_title:'Instagram Pages',
+  ig_own_badge:'⭐ My Page',stat_f:'Followers',stat_y:'Years',stat_p:'Posts',own_fol:'Follow',
+  ig_fol:'Follow',
+  about_tag:'👤 About',about_title:'Who Am I?',
+  ab_h3:'Eng. Zana — Civil Engineer',
+  ab_p1:'Hello, I\'m <strong>Zana</strong>, a civil engineer. I aim to share engineering knowledge and techniques with students and new engineers in Kurdish.',
+  ab_p2:'I regularly publish engineering content, projects, books, and tutorials on Telegram and Instagram.',
+  sk0:'🏗️ Structures',sk1:'🌉 Bridges',sk2:'🛣️ Roads',sk3:'💧 Water',sk4:'🧮 Calculations',
+  tg_tag:'✈️ Telegram',tg_title:'Telegram Channel',
+  tg_desc:'On my Telegram channel you can find engineering knowledge and files. I regularly publish interesting content for new engineers.',
+  tg_btn:'✈️ Join Channel',tg_btn_now:'✈️ Join Now',
+  tf1t:'Engineering PDF Files',tf1s:'Study and learning materials for engineers',
+  tf2t:'Training Courses',tf2s:'Engineering lectures and theories in Kurdish',
+  tf3t:'Calculation Projects',tf3s:'Sample calculations and engineering formulas',
+  tf4t:'Drawings & Designs',tf4s:'AutoCAD, ETABS and SAP2000 files',
+  tf5t:'Latest Engineering Research',tf5s:'New and recent engineering topics',
+  info_tag:'🔬 Fields',info_title:'Engineering Fields',
+  ic0h:'Structural Engineering',ic0p:'Design and analysis of structures per ASCE, ACI, and Euro Code.',
+  ic1h:'Bridge Engineering',ic1p:'Types of bridges, load analysis, and construction methods.',
+  ic2h:'Highway Engineering',ic2p:'Road design, asphalt layers, intersections, and drainage systems.',
+  ic3h:'Water Engineering',ic3p:'Water networks, drainage, pumping stations, and water management.',
+  ic4h:'Construction Materials',ic4p:'Concrete, steel, and laboratory testing of materials.',
+  ic5h:'Engineering Drawing',ic5p:'AutoCAD 2D & 3D, Revit, and Archicad for engineering drawings.',
+  icmore:'Learn more →',
+  bk_tag:'📚 Books',bk_title:'Engineering Library',bk_count:'books',
+  bk_cats:['Structural Engineering','Highway Engineering','Water Engineering','Construction Materials','Engineering Drawing','Mathematics & Physics'],
+  pc_tag:'🔗 Links',pc_title:'Useful Links',pc_sub:'Click any card to visit the website',
+  pc_ds:['Civil engineering platform — projects, files and free research','Online structural engineering tool — beam and column calculator','Engineering calculator — concrete, loads, and physics','Engineering books library — free download','MIT free courses — Civil and Environmental Engineering','Academic research — civil engineering','American engineering standards ASCE','Free online engineering drawing — AutoCAD in browser'],
+  ft_sub:'Engineer · Telegram · Instagram',ft_ig:'📸 Instagram',ft_tg:'✈️ Telegram',ft_top:'⬆️ Top',ft_copy:'© 2025 Eng. Zana — All rights reserved',
+  md_title:"What's in my Telegram?",
+  md_desc:'Channel <strong>@civilengineering0001</strong> is a specialized place for students and new engineers.',
+  mf1:'📄 Free PDF files & engineering books',mf2:'🎓 Lectures and theories in Kurdish & Arabic',
+  mf3:'🧮 Engineering calculation samples',mf4:'🏗️ AutoCAD, SAP2000 and ETABS files',
+  mf5:'📰 Latest scientific publications',mf6:'💬 Discussions and Q&A',
+  sl_soft:'Software & Tools',
+  bk_add:'Add',bk_upload:'Upload image',bk_empty:'No books added yet',
+},
+};
+
+// ═══════════════════════════════
+//  SLIDES DATA  (3 languages)
+// ═══════════════════════════════
+const SL={
+ku:[
+  {ico:'🏗️',c:'#b44eff',cr:'180,78,255',tag:'STRUCTURAL',title:'ئەندازیاری بینا',intro:'ئەندازیاری بینا یەکێکە لە گرنگترین لقەکانی ئەندازیاری شارستانی. زانستی دیزاین، حیساب، و بنیاتنانی باڵەخانە، پرد، سەد، و بنکەکانە.',secs:[{i:'📐',t:'بنەڕەتەکانی ئەندازیاری بینا',p:['تیۆری بار و ئەگەر — Static و Dynamic','حیسابی دەمیر و تونە بەپێی ACI 318','دیزاینی بینای چۆڵ Steel Structures بەپێی AISC','بینای پشت‌بەست Prestressed Concrete','جوانسازیی بینای کۆن Rehabilitation']},{i:'🧮',t:'سۆفتویەرە گرینگەکان',p:['SAP2000 — ئەنالیزی بینای پیچیلەکان','ETABS — بۆ دیزاینی باڵەخانەی بەرز','SAFE — بۆ دیزاینی بنکە و قووڵ','AutoCAD / Revit — کێشانی نەخشە','STAAD Pro — ئەنالیزی سێ ئەستونیکاری']},{i:'📋',t:'ڕێپێچ و ستاندەرد',p:['ACI 318 — ئەمریکا بۆ تونە','AISC — ئەمریکا بۆ چۆڵ','Euro Code 2, 3 — ئەوروپا','BS 8110 — بریتانیا','ASCE 7 — بارگرانی باو زەلزەلە']}],tools:['Revit','SAP2000','ETABS','SAFE','AutoCAD','STAAD Pro','TEKLA']},
+  {ico:'🌉',c:'#00e5ff',cr:'0,229,255',tag:'BRIDGE',title:'ئەندازیاری پرد',intro:'ئەندازیاری پرد لقێکی گرنگی ئەندازیارییە. پرد بەندێکی گرنگە بۆ گواستنەوەی گەل و کاڵا لە سەرووی ڕووبار، لاخ، و ڕێگاکاندا.',secs:[{i:'🌉',t:'جۆرەکانی پرد',p:['پردی تیر Beam Bridge — سادەترین جۆری پرد','پردی کەمان Arch Bridge — بۆ بری درێژ','پردی ئاویزان Suspension Bridge — بۆ بری زۆر درێژ','پردی تەنابی Cable-Stayed Bridge','پردی قاچ Truss Bridge — بۆ باری گران']},{i:'📊',t:'ئەنالیزی پرد',p:['بارگرانی ژیوە Traffic Load بەپێی AASHTO','کاریگەری باد و زەلزەلە لەسەر پرد','ئەنالیزی خستنی Deflection Analysis','کاریگەری گەرم و سارد Thermal Effect','دیزاینی بنکەی پرد Pier Design']},{i:'🔧',t:'موادی بینای پرد',p:['تونەی پشت‌بەست Prestressed Concrete','چۆڵی بەرزئاست High Strength Steel','FRP — فایبەرگلاس بۆ پردی سووکبار','کۆمپۆزیت Composite Sections']}],tools:['LARSA','CSiBridge','SAP2000','OpenBridge','MIDAS Civil']},
+  {ico:'🛣️',c:'#f5a623',cr:'245,166,35',tag:'HIGHWAY',title:'ئەندازیاری ڕێگا',intro:'ئەندازیاری ڕێگا و گواستنەوە زانستی دیزاین، بنیاتنان، و بەڕێوەبردنی ڕێگا، شەقام، و سیستەمی هاتووچۆکە.',secs:[{i:'🛣️',t:'دیزاینی ڕێگا',p:['دیزاینی ئاسەووی Horizontal Alignment','دیزاینی ئەستوونی Vertical Profile','دیزاینی کەرتی ڕێگا Cross Section','ڕێبازی AASHTO بۆ دیزاینی قاچی ئاسفاڵت','سیستەمی ئاواوەی ئاو لە ڕووی ڕێگا']},{i:'🏗️',t:'قاچی ئاسفاڵت Pavement',p:['قاچی نەرم Flexible Pavement — ئاسفاڵت','قاچی سەفت Rigid Pavement — تونە','تاقیکردنەوەی خاک CBR Test','دیزاینی قاچ بەپێی AASHTO 93','پاراستن و چاکسازیی قاچ']},{i:'🚦',t:'ئەندازیاری هاتووچۆ',p:['ئەنالیزی ترافیک Traffic Analysis','دیزاینی بەربەست Intersection Design','ئامارگیری هاتووچۆ Traffic Count','سیستەمی ئیشارە Signal Design']}],tools:['AutoCAD Civil 3D','ArcGIS','VISSIM','Synchro','Highway Design']},
+  {ico:'💧',c:'#00ff88',cr:'0,255,136',tag:'WATER',title:'ئەندازیاری ئاو',intro:'ئەندازیاری ئاو و ژینگەیی لقێکی گرنگی ئەندازیاری شارستانییە کە پەیوەندیی هەیە بە بەڕێوەبردنی ئاو، ئاواوی، ئاوی باران، و پاکسازیی ئاو.',secs:[{i:'💧',t:'سیستەمی ئاوی خواردنەوە',p:['دیزاینی تۆڕی لووڵ Water Distribution Network','حیسابی پرستەی ئاو بەپێی نوفوس','دیزاینی گۆشەی ئاو Reservoir','ئامێرەکانی پووڵکردن Pumping Station','پاکسازیی ئاو Water Treatment Plant']},{i:'🌊',t:'هایدرۆلۆجی و هایدرۆلیک',p:['هایدرۆلۆجی — خوێندنەوەی باران و ڕووبار','هایدرۆلیک — مووڤمانتی ئاو لەناو لووڵ','ئەنالیزی تەوەرەی ئاوخان Flood Analysis','دیزاینی مەجرا و سووتورەیل','شلیکردنی ئاو لە خاک Seepage']},{i:'♻️',t:'ئاوی ئاوتەکە Wastewater',p:['دیزاینی تۆڕی ئاوتەکە Sewer Network','پاکسازیی ئاوی کارگەیی Industrial Wastewater','سیستەمی Septic Tank و Biofilter','ستاندەردی WHO و EPA']}],tools:['EPANET','HEC-RAS','SWMM','WaterCAD','ArcGIS Hydrology']},
+  {ico:'🧱',c:'#ffc455',cr:'255,196,85',tag:'MATERIALS',title:'موادی بینا',intro:'زانستی موادی بینا تایبەتە بە ناسینی تایبەتمەندی فیزیکی و کیمیایی موادی بینا، وەک تونە، دەمیر، چۆڵ، خیشتەکان، و موادی نوێ.',secs:[{i:'🧱',t:'تونە Concrete',p:['پێکهاتەی تونە — سیمان، مەسەل، خاڵووز، ئاو','تونەی بەرزئاست High Strength Concrete fc > 60 MPa','تونەی SCC — خۆ جووڵاو خۆ پڕکراو','تاقیکردنەوەی تونە — Slump، Cube، Cylinder','ئەندازەی ئەلووزینی تونە Durability']},{i:'🔩',t:'دەمیر و چۆڵ Steel',p:['جۆرەکانی دەمیر — Mild Steel، High Yield','تاقیکردنەوەی تانەوەی Tensile Test','بەستنی دەمیر Welding و بزردان Bending','چۆڵی بینا Structural Steel — I، H، Angle','ئازادکردن لە تۆنج Corrosion Protection']},{i:'🪨',t:'موادی دیکە',p:['خیشتەکان Bricks — خاکی، ئاگری، سیمانی','بەتاقەی خاک Soil Tests — Proctor، CBR، Sieve','موادی FRP — فایبەرگلاس بۆ چاکسازیی بینا','ئیزۆلاسیۆن Thermal و Waterproofing']}],tools:['AutoCAD','LabView','Origin','Excel','Minitab']},
+  {ico:'📐',c:'#ff3cac',cr:'255,60,172',tag:'DRAWING',title:'نەخشەکێشی ئەندازیاری',intro:'نەخشەکێشی ئەندازیاری بنەڕەتی هەموو پرۆژەیەکی ئەندازیارییە. بە نەخشە ئەندازیار راوێژکاری خۆی دەگەیەنێت و پرۆژەکە جێبەجێ دەکرێت.',secs:[{i:'💻',t:'AutoCAD',p:['نەخشەی 2D — Floor Plan، Section، Elevation','نەخشەی 3D — Solid Modeling','لایەرەکان Layers و بلۆکەکان Blocks','پرینت و Layout بەپێی ستاندەرد','شاهیدی Hatch و ئاستەکان Annotation']},{i:'🏛️',t:'Revit BIM',p:['BIM — Building Information Modeling','مۆدێلی سێ ئەستونی تەواو','هامهەنگیی Architecture، Structure، MEP','جیمەتکردن Quantity Takeoff','ئاریشەدۆزی Clash Detection']},{i:'📏',t:'ستاندەردی نەخشەکێشی',p:['ستاندەردی ISO و DIN بۆ نەخشەی ئەندازیاری','پێوانەکان Scale و ئاستی لایین','ئەندازەی کاغەزی — A0، A1، A2، A3، A4','ئاریشەدۆزی و بەرپرسیاریەتی']}],tools:['AutoCAD','Revit','SketchUp','Lumion','Navisworks','Civil 3D']},
+],
+ar:[
+  {ico:'🏗️',c:'#b44eff',cr:'180,78,255',tag:'STRUCTURAL',title:'هندسة الإنشاءات',intro:'هندسة الإنشاءات من أهم فروع الهندسة المدنية. هي علم تصميم وحساب وبناء المشاريع المدنية كالمباني والجسور والسدود والأساسات.',secs:[{i:'📐',t:'أساسيات هندسة الإنشاءات',p:['نظرية الأحمال والتأثيرات — Static وDynamic','حساب الحديد والخرسانة وفق ACI 318','تصميم الهياكل الفولاذية وفق AISC','الخرسانة مسبقة الإجهاد Prestressed Concrete','تأهيل وترميم المباني القديمة']},{i:'🧮',t:'البرامج الهندسية',p:['SAP2000 — تحليل الإنشاءات المعقدة','ETABS — تصميم الأبراج والمباني العالية','SAFE — تصميم الأساسات والأسقف','AutoCAD / Revit — رسم المخططات','STAAD Pro — التحليل ثلاثي الأبعاد']},{i:'📋',t:'المعايير والمواصفات',p:['ACI 318 — أمريكا للخرسانة','AISC — أمريكا للفولاذ','Euro Code 2, 3 — أوروبا','BS 8110 — بريطانيا','ASCE 7 — أحمال الرياح والزلازل']}],tools:['Revit','SAP2000','ETABS','SAFE','AutoCAD','STAAD Pro','TEKLA']},
+  {ico:'🌉',c:'#00e5ff',cr:'0,229,255',tag:'BRIDGE',title:'هندسة الجسور',intro:'هندسة الجسور فرع مهم من الهندسة المدنية. الجسر رابط حيوي لنقل الناس والبضائع فوق الأنهار والوديان.',secs:[{i:'🌉',t:'أنواع الجسور',p:['جسر العارضة Beam Bridge — أبسط أنواع الجسور','جسر القوس Arch Bridge — للأمتار الطويلة','جسر المعلق Suspension Bridge — للبحار الكبيرة','جسر المشدود Cable-Stayed Bridge','جسر الشبكة Truss Bridge — للأحمال الثقيلة']},{i:'📊',t:'تحليل الجسور',p:['أحمال المرور وفق AASHTO','تأثير الرياح والزلازل على الجسور','تحليل الانحراف Deflection Analysis','التأثيرات الحرارية Thermal Effect','تصميم دعامات الجسور Pier Design']},{i:'🔧',t:'مواد بناء الجسور',p:['الخرسانة مسبقة الإجهاد','الفولاذ عالي المقاومة','FRP — ألياف زجاجية للجسور الخفيفة','المقاطع المركبة Composite Sections']}],tools:['LARSA','CSiBridge','SAP2000','OpenBridge','MIDAS Civil']},
+  {ico:'🛣️',c:'#f5a623',cr:'245,166,35',tag:'HIGHWAY',title:'هندسة الطرق',intro:'هندسة الطرق والمواصلات علم تصميم وإنشاء وإدارة الطرق والشوارع وأنظمة المرور.',secs:[{i:'🛣️',t:'تصميم الطرق',p:['التصميم الأفقي Horizontal Alignment','التصميم الشاقولي Vertical Profile','قطاع الطريق العرضي Cross Section','طريقة AASHTO لتصميم طبقات الأسفلت','نظام تصريف مياه الأمطار']},{i:'🏗️',t:'طبقات الأسفلت Pavement',p:['الرصف المرن Flexible Pavement — أسفلت','الرصف الصلب Rigid Pavement — خرسانة','اختبار CBR للتربة','تصميم الرصف وفق AASHTO 93','صيانة وتأهيل الطرق']},{i:'🚦',t:'هندسة المرور',p:['تحليل حركة المرور','تصميم التقاطعات Intersection Design','إحصاء حركة المرور','تصميم إشارات المرور']}],tools:['AutoCAD Civil 3D','ArcGIS','VISSIM','Synchro','Highway Design']},
+  {ico:'💧',c:'#00ff88',cr:'0,255,136',tag:'WATER',title:'هندسة المياه',intro:'هندسة المياه والبيئة فرع مهم يتعلق بإدارة المياه وشبكات الصرف الصحي وتنقية المياه.',secs:[{i:'💧',t:'شبكات مياه الشرب',p:['تصميم شبكة التوزيع Water Distribution Network','حساب الاحتياجات المائية حسب السكان','تصميم خزانات المياه Reservoir','محطات الضخ Pumping Station','محطات تنقية المياه Water Treatment Plant']},{i:'🌊',t:'الهيدرولوجيا والهيدروليك',p:['الهيدرولوجيا — دراسة الأمطار والأنهار','الهيدروليك — حركة المياه في الأنابيب','تحليل الفيضانات Flood Analysis','تصميم القنوات والمجاري','تسرب المياه في التربة Seepage']},{i:'♻️',t:'مياه الصرف Wastewater',p:['تصميم شبكة الصرف Sewer Network','معالجة مياه الصرف الصناعي','نظام Septic Tank وBiofilter','معايير WHO وEPA']}],tools:['EPANET','HEC-RAS','SWMM','WaterCAD','ArcGIS Hydrology']},
+  {ico:'🧱',c:'#ffc455',cr:'255,196,85',tag:'MATERIALS',title:'مواد البناء',intro:'علم مواد البناء يختص بمعرفة الخصائص الفيزيائية والكيميائية لمواد البناء كالخرسانة والحديد والطوب.',secs:[{i:'🧱',t:'الخرسانة Concrete',p:['مكونات الخرسانة — اسمنت وركام ورمل وماء','الخرسانة عالية المقاومة fc > 60 MPa','خرسانة SCC — ذاتية الرص','اختبارات الخرسانة — Slump وCube وCylinder','متانة الخرسانة Durability']},{i:'🔩',t:'الحديد والفولاذ Steel',p:['أنواع الحديد — Mild Steel وHigh Yield','اختبار الشد Tensile Test','لحام الحديد Welding وثني الحديد Bending','الفولاذ الإنشائي — I وH وAngle','حماية من الصدأ Corrosion Protection']},{i:'🪨',t:'مواد أخرى',p:['الطوب Bricks — طيني وحراري واسمنتي','اختبارات التربة — Proctor وCBR وSieve','مواد FRP — ألياف زجاجية','عزل حراري Thermal وعزل مائي Waterproofing']}],tools:['AutoCAD','LabView','Origin','Excel','Minitab']},
+  {ico:'📐',c:'#ff3cac',cr:'255,60,172',tag:'DRAWING',title:'الرسم الهندسي',intro:'الرسم الهندسي أساس كل مشروع هندسي. بالمخططات يوصل المهندس أفكاره وينفذ المشروع.',secs:[{i:'💻',t:'AutoCAD',p:['رسم 2D — Floor Plan وSection وElevation','نمذجة 3D — Solid Modeling','الطبقات Layers والكتل Blocks','طباعة Layout وفق المعايير','التهشير Hatch والتعليقات Annotation']},{i:'🏛️',t:'Revit BIM',p:['BIM — نمذجة معلومات البناء','نموذج ثلاثي الأبعاد كامل','تنسيق Architecture وStructure وMEP','استخراج الكميات Quantity Takeoff','كشف التعارضات Clash Detection']},{i:'📏',t:'معايير الرسم الهندسي',p:['معايير ISO وDIN للرسم الهندسي','المقاييس Scale وخطوط التحميل','مقاسات الورق — A0 وA1 وA2 وA3 وA4','المسؤولية والتوقيع الهندسي']}],tools:['AutoCAD','Revit','SketchUp','Lumion','Navisworks','Civil 3D']},
+],
+en:[
+  {ico:'🏗️',c:'#b44eff',cr:'180,78,255',tag:'STRUCTURAL',title:'Structural Engineering',intro:'Structural engineering is one of the most important branches of civil engineering. It is the science of designing, calculating, and building structures like buildings, bridges, dams, and foundations.',secs:[{i:'📐',t:'Fundamentals',p:['Load and effect theory — Static and Dynamic','Concrete and steel design per ACI 318','Steel structures design per AISC','Prestressed Concrete design','Rehabilitation of old structures']},{i:'🧮',t:'Engineering Software',p:['SAP2000 — complex structural analysis','ETABS — high-rise building design','SAFE — foundation and slab design','AutoCAD / Revit — drawing production','STAAD Pro — 3D structural analysis']},{i:'📋',t:'Standards & Codes',p:['ACI 318 — US concrete standard','AISC — US steel standard','Euro Code 2, 3 — European standard','BS 8110 — British standard','ASCE 7 — wind and seismic loads']}],tools:['Revit','SAP2000','ETABS','SAFE','AutoCAD','STAAD Pro','TEKLA']},
+  {ico:'🌉',c:'#00e5ff',cr:'0,229,255',tag:'BRIDGE',title:'Bridge Engineering',intro:'Bridge engineering is a vital branch of civil engineering. Bridges are critical links for transporting people and goods over rivers, valleys, and roads.',secs:[{i:'🌉',t:'Types of Bridges',p:['Beam Bridge — simplest type','Arch Bridge — for long spans','Suspension Bridge — for very long spans','Cable-Stayed Bridge','Truss Bridge — for heavy loads']},{i:'📊',t:'Bridge Analysis',p:['Traffic loads per AASHTO','Wind and seismic effects on bridges','Deflection analysis','Thermal effects','Pier and abutment design']},{i:'🔧',t:'Bridge Materials',p:['Prestressed Concrete','High Strength Steel','FRP — fiber composites for light bridges','Composite Sections']}],tools:['LARSA','CSiBridge','SAP2000','OpenBridge','MIDAS Civil']},
+  {ico:'🛣️',c:'#f5a623',cr:'245,166,35',tag:'HIGHWAY',title:'Highway Engineering',intro:'Highway and transportation engineering is the science of designing, constructing, and managing roads, streets, and traffic systems.',secs:[{i:'🛣️',t:'Road Design',p:['Horizontal Alignment design','Vertical Profile design','Cross Section design','AASHTO pavement design method','Drainage system design']},{i:'🏗️',t:'Pavement Design',p:['Flexible Pavement — asphalt','Rigid Pavement — concrete','CBR soil testing','Pavement design per AASHTO 93','Road maintenance and rehabilitation']},{i:'🚦',t:'Traffic Engineering',p:['Traffic analysis','Intersection design','Traffic counting','Signal system design']}],tools:['AutoCAD Civil 3D','ArcGIS','VISSIM','Synchro','Highway Design']},
+  {ico:'💧',c:'#00ff88',cr:'0,255,136',tag:'WATER',title:'Water Engineering',intro:'Water and environmental engineering deals with water management, drainage, rainwater management, and water treatment.',secs:[{i:'💧',t:'Water Supply Systems',p:['Water distribution network design','Water demand calculation per population','Reservoir design','Pumping station design','Water treatment plant design']},{i:'🌊',t:'Hydrology & Hydraulics',p:['Hydrology — rainfall and river analysis','Hydraulics — flow in pipes and channels','Flood analysis','Channel and drain design','Seepage through soil']},{i:'♻️',t:'Wastewater',p:['Sewer network design','Industrial wastewater treatment','Septic Tank and Biofilter systems','WHO and EPA standards']}],tools:['EPANET','HEC-RAS','SWMM','WaterCAD','ArcGIS Hydrology']},
+  {ico:'🧱',c:'#ffc455',cr:'255,196,85',tag:'MATERIALS',title:'Construction Materials',intro:'Construction materials science focuses on the physical and chemical properties of materials like concrete, steel, bricks, and modern composites.',secs:[{i:'🧱',t:'Concrete',p:['Concrete mix — cement, aggregate, sand, water','High Strength Concrete fc > 60 MPa','SCC — Self-Compacting Concrete','Concrete tests — Slump, Cube, Cylinder','Concrete durability']},{i:'🔩',t:'Steel',p:['Types of steel — Mild Steel, High Yield','Tensile test','Welding and bending','Structural steel — I, H, Angle sections','Corrosion protection']},{i:'🪨',t:'Other Materials',p:['Bricks — clay, fire, cement','Soil tests — Proctor, CBR, Sieve','FRP — fiber composites for repair','Thermal and waterproof insulation']}],tools:['AutoCAD','LabView','Origin','Excel','Minitab']},
+  {ico:'📐',c:'#ff3cac',cr:'255,60,172',tag:'DRAWING',title:'Engineering Drawing',intro:'Engineering drawing is the foundation of every engineering project. Drawings are how engineers communicate designs and execute projects.',secs:[{i:'💻',t:'AutoCAD',p:['2D drawing — Floor Plan, Section, Elevation','3D modeling — Solid Modeling','Layers and Blocks','Print and Layout per standards','Hatch and Annotation']},{i:'🏛️',t:'Revit BIM',p:['BIM — Building Information Modeling','Full 3D model','Architecture, Structure, MEP coordination','Quantity Takeoff','Clash Detection']},{i:'📏',t:'Drawing Standards',p:['ISO and DIN engineering drawing standards','Scale and line weights','Paper sizes — A0, A1, A2, A3, A4','Engineering responsibility and sign-off']}],tools:['AutoCAD','Revit','SketchUp','Lumion','Navisworks','Civil 3D']},
+],
+};
+
+// ═══════════════════════════════
+//  INTERSECTION OBSERVER — پێشتر ئیعلان بکە
+// ═══════════════════════════════
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+      e.target.classList.add('on');
+    }
+  });
+},{threshold:0.06,rootMargin:'0px 0px -20px 0px'});
+
+function revealEl(el){
+  if(!el)return;
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .65s ease, transform .65s ease';
+  obs.observe(el);
+}
+
+// ═══════════════════════════════
+//  STATE & HELPERS
+// ═══════════════════════════════
+let lang='ku', dark=true;
+
+function T(k){return (TR[lang]&&TR[lang][k])||TR.ku[k]||k}
+
+const IGSV=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+const IGSV2=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+
+// ═══════════════════════════════
+//  IG IMAGE STORE  (localStorage + password)
+// ═══════════════════════════════
+
+// ── پاسووەرد بگۆڕە ئەمجا ──
+const OWNER_PASS = 'zana2025';
+// ─────────────────────────────
+
+let igImgs = {};
+let adminUnlocked = false;
+
+// Load saved images from localStorage on startup
+(function loadSaved(){
+  try {
+    const saved = localStorage.getItem('igImgs_zana');
+    if(saved) igImgs = JSON.parse(saved);
+  } catch(e){ igImgs = {}; }
+})();
+
+function saveIgImgs(){
+  try { localStorage.setItem('igImgs_zana', JSON.stringify(igImgs)); }
+  catch(e){}
+}
+
+// Password overlay
+function showPassOverlay(onSuccess){
+  let ov = document.createElement('div');
+  ov.id = 'passOv';
+  ov.style.cssText = `position:fixed;inset:0;z-index:99999;background:rgba(2,5,15,0.94);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center`;
+  ov.innerHTML = `
+    <div style="background:linear-gradient(135deg,#0e1930,#111e38);border:1px solid rgba(245,166,35,0.25);border-radius:22px;padding:2.2rem;max-width:340px;width:90%;text-align:center;animation:mIn .35s cubic-bezier(.34,1.56,.64,1)">
+      <div style="font-size:2.2rem;margin-bottom:.8rem">🔐</div>
+      <div style="font-size:1.05rem;font-weight:800;margin-bottom:.4rem">تەنها خاوەن سایت</div>
+      <div style="font-size:.82rem;color:#7a98c8;margin-bottom:1.3rem">پاسووەرد داخل بکە بۆ گۆڕینی وێنە</div>
+      <input id="passInput" type="password" placeholder="پاسووەرد..."
+        style="background:rgba(255,255,255,0.05);border:1px solid rgba(245,166,35,0.3);color:#e8f0ff;border-radius:10px;padding:11px 16px;font-size:.9rem;width:100%;outline:none;font-family:'Noto Kufi Arabic',sans-serif;margin-bottom:.8rem;box-sizing:border-box;text-align:center">
+      <div id="passErr" style="color:#ff3c3c;font-size:.78rem;min-height:1.2em;margin-bottom:.7rem"></div>
+      <div style="display:flex;gap:.7rem">
+        <button onclick="document.getElementById('passOv').remove()" style="flex:1;padding:10px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#7a98c8;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;font-size:.85rem">پاشگەزبوون</button>
+        <button id="passOkBtn" style="flex:1;padding:10px;border-radius:9px;border:none;background:linear-gradient(135deg,#f5a623,#ffc455);color:#050c1a;font-weight:700;cursor:pointer;font-family:'Noto Kufi Arabic',sans-serif;font-size:.85rem">داخل بوون</button>
+      </div>
+    </div>`;
+  document.body.appendChild(ov);
+
+  const inp = ov.querySelector('#passInput');
+  const btn = ov.querySelector('#passOkBtn');
+  const err = ov.querySelector('#passErr');
+
+  function tryPass(){
+    if(inp.value === OWNER_PASS){
+      adminUnlocked = true;
+      ov.remove();
+      // show export bar
+      const bar = document.getElementById('igAdminBar');
+      if(bar) bar.style.display = 'block';
+      onSuccess();
+    } else {
+      err.textContent = 'پاسووەردی هەڵە! دووبارە هەوڵ بدەوە';
+      inp.value='';inp.focus();
+      inp.style.borderColor='rgba(255,60,60,0.6)';
+      setTimeout(()=>inp.style.borderColor='rgba(245,166,35,0.3)',1200);
+    }
+  }
+  btn.onclick = tryPass;
+  inp.onkeydown = e => { if(e.key==='Enter') tryPass(); };
+  setTimeout(()=>inp.focus(), 200);
+}
+
+function triggerIgUpload(idx, e){
+  e.preventDefault();
+  e.stopPropagation();
+  if(adminUnlocked){
+    doUpload(idx);
+  } else {
+    showPassOverlay(()=> doUpload(idx));
+  }
+}
+
+// ── Export HTML with images baked in ──
+function exportSite(){
+  let html = document.documentElement.outerHTML;
+  // bake igImgs
+  const escapedIG = JSON.stringify(igImgs).replace(/\\/g,'\\\\').replace(/`/g,'\\`');
+  html = html.replace(/let igImgs\s*=\s*\{\};/, `let igImgs = ${escapedIG};`);
+  html = html.replace(/\/\/ Load saved images[\s\S]*?\}\)\(\);/, '// images baked in');
+  // bake bkLibs
+  const escapedBK = JSON.stringify(bkLibs).replace(/\\/g,'\\\\').replace(/`/g,'\\`');
+  html = html.replace(/let bkLibs\s*=\s*\{\};/, `let bkLibs = ${escapedBK};`);
+  html = html.replace(/bkLoad\(\);/, '// bkLoad(); // baked in');
+  // bake ytVideos
+  const escapedYT = JSON.stringify(ytVideos).replace(/\\/g,'\\\\').replace(/`/g,'\\`');
+  html = html.replace(/let ytVideos\s*=\s*\[\];/, `let ytVideos = ${escapedYT};`);
+  html = html.replace(/\(function ytLoad[\s\S]*?\}\)\(\);/, '// ytLoad baked in');
+  // bake tgChannels
+  const escapedTGC=JSON.stringify(tgChannels).replace(/\\/g,'\\\\').replace(/`/g,'\\`');
+  html=html.replace(/let tgChannels\s*=\s*\[\];/,`let tgChannels = ${escapedTGC};`);
+  html=html.replace(/\(function tgcLoad[\s\S]*?\}\)\(\);/,'// tgcLoad baked in');
+  // bake swList
+  const escapedSW=JSON.stringify(swList).replace(/\\/g,'\\\\').replace(/`/g,'\\`');
+  html=html.replace(/let swList\s*=\s*\[\];/,`let swList = ${escapedSW};`);
+  html=html.replace(/\(function swLoad[\s\S]*?\}\)\(\);/,'// swLoad baked in');
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zana-engineering.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function doUpload(idx){
+  // create or reuse file input
+  let inp = document.getElementById(`igfile_${idx}`);
+  if(!inp){
+    inp = document.createElement('input');
+    inp.type='file'; inp.accept='image/*'; inp.id=`igfile_${idx}`;
+    inp.style.display='none';
+    document.body.appendChild(inp);
+  }
+  inp.onchange = function(){ uploadIgImg(idx, this); };
+  inp.click();
+}
+
+function uploadIgImg(idx, input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    igImgs[idx] = ev.target.result;
+    saveIgImgs();
+    if(idx==='own') renderOwner();
+    else renderIG();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ═══════════════════════════════
+//  RENDER FUNCTIONS
+// ═══════════════════════════════
+
+// Instagram Owner
+function renderOwner(){
+  const w=document.getElementById('igown');
+  if(!w)return;
+  const img=igImgs['own']||'';
+  const avatarInner=img
+    ? `<img src="${img}" class="own-img-real" alt="م. زانا">
+       <div class="own-upload-btn" onclick="triggerIgUpload('own',event)">
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+       </div>`
+    : `<div class="owninit"><span>ZA</span></div>
+       <div class="own-upload-btn" onclick="triggerIgUpload('own',event)">
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+       </div>`;
+  w.innerHTML=`
+    <div style="position:relative;display:inline-block">
+      <a href="https://www.instagram.com/Eng_zana001" target="_blank" rel="noopener" class="owncard">
+        <div class="owncrown">${T('ig_own_badge')}</div>
+        <div class="ownav">${avatarInner}</div>
+        <div class="ownname">م. زانا</div>
+        <div class="ownhandle">@Eng_zana001</div>
+        <div class="ownstats">
+          <div class="ownst"><div class="ownsn">1K+</div><div class="ownsl">${T('stat_f')}</div></div>
+          <div class="ownst"><div class="ownsn">5+</div><div class="ownsl">${T('stat_y')}</div></div>
+          <div class="ownst"><div class="ownsn">200+</div><div class="ownsl">${T('stat_p')}</div></div>
+        </div>
+        <div class="ownfol">${IGSV2} ${T('own_fol')}</div>
+      </a>
+    </div>`;
+  revealEl(w);
+}
+
+// Instagram Grid
+const IG_PROFILES=[
+  {n:'Engineering with Banaz',h:'engineering_with_banaz',url:'https://www.instagram.com/engineering_with_banaz?igsh=MWM2a3phd3BvaXc1bA==',i:'EB'},
+  {n:'Qashang Sazy',h:'qashang_sazy',url:'https://www.instagram.com/qashang_sazy?igsh=MTN3aTFmM2dpeWE3Zg==',i:'QS'},
+  {n:'Eng. Solin',h:'eng.solin20',url:'https://www.instagram.com/eng.solin20?igsh=MW15Y3FkZjBsdTd2Ng==',i:'ES'},
+  {n:'Andazyar Ahmed',h:'andazyar.ahmed',url:'https://www.instagram.com/andazyar.ahmed',i:'AA'},
+  {n:'Mohammed Hatam',h:'mohammed.hatam1',url:'https://www.instagram.com/mohammed.hatam1?igsh=enNrYmVibWx5eXRo',i:'MH'},
+  {n:'Kani Design',h:'kaniii_design',url:'https://www.instagram.com/kaniii_design?igsh=MWMxOTF0c25sZ2x3eQ==',i:'KD'},
+  {n:'Survey Engineers',h:'survey.engineers',url:'https://www.instagram.com/survey.engineers?igsh=MTFjNnpuams3bGhvZw==',i:'SE'},
+  {n:'Soza Ezzat',h:'soza_ezzat',url:'https://www.instagram.com/soza_ezzat?igsh=cnA1cmFtZXM2bWxo',i:'SZ'},
+  {n:'Lanja Sarko',h:'lanja__sarko',url:'https://www.instagram.com/lanja__sarko?igsh=eGtwenk3d2Zjbmhk',i:'LS'},
+  {n:'Architect Banu',h:'architectbanuu',url:'https://www.instagram.com/architectbanuu?igsh=Z3dtdHFzZnMzaGJq',i:'AB'},
+  {n:'Bawan The Engineer',h:'bawan.the.engineer',url:'https://www.instagram.com/bawan.the.engineer?igsh=ejZyc2Y1bGhnaXB5',i:'BW'},
+  {n:'Engineer Dashte',h:'engineer-dashte',url:'https://www.instagram.com/engineer-dashte',i:'ED'},
+];
+
+function renderIG(){
+  const g=document.getElementById('iggrid');
+  if(!g)return;
+  g.innerHTML='';
+  IG_PROFILES.forEach((p,idx)=>{
+    // card
+    const img=igImgs[idx]||'';
+    const avatarContent=img
+      ? `<img src="${img}" class="ig-img-real" alt="${p.n}">
+         <div class="igav-upload" onclick="triggerIgUpload(${idx},event)">
+           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+         </div>`
+      : `<div class="igav"><span>${p.i}</span></div>
+         <div class="igav-upload" onclick="triggerIgUpload(${idx},event)">
+           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+         </div>`;
+    const a=document.createElement('a');
+    a.className='igcard';a.href=p.url;a.target='_blank';a.rel='noopener';
+    a.innerHTML=`
+      <div class="igbadge">${IGSV}</div>
+      <div class="igavwrap">${avatarContent}</div>
+      <div class="ignm">${p.n}</div>
+      <div class="ighnd">@${p.h}</div>
+      <div class="igfol">${IGSV} ${T('ig_fol')}</div>`;
+    g.appendChild(a);
+    revealEl(a);
+  });
+}
+
+// ═══════════════════════════════
+//  BOOKS — MULTI-USER SYSTEM
+// ═══════════════════════════════
+
+// Storage key for all users' libraries
+const BK_STORE = 'bkLibraries_zana';
+let bkLibs = {};    // { username: { pass: 'hashed', books: [] } }
+let bkCurrent = ''; // currently open user
+let bkIsEditor = false;
+let bkImgData = '';
+
+// simple hash (not cryptographic, just obfuscation)
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(Math.imul(31,h)+s.charCodeAt(i))|0; return h.toString(36); }
+
+function bkLoad(){ try{ const s=localStorage.getItem(BK_STORE); if(s) bkLibs=JSON.parse(s); }catch(e){ bkLibs={}; } }
+function bkSave(){ try{ localStorage.setItem(BK_STORE,JSON.stringify(bkLibs)); }catch(e){} }
+
+bkLoad();
+
+// ── View switcher ──
+function bkView(id){
+  ['bkHome','bkCreate','bkLogin','bkUserLib'].forEach(v=>{
+    const el=document.getElementById(v);
+    if(el) el.style.display=(v===id)?'':'none';
+  });
+}
+
+// ── Home: render user cards ──
+function renderUserHome(){
+  const g=document.getElementById('bkUserGrid');
+  if(!g)return;
+  g.innerHTML='';
+  const users=Object.keys(bkLibs);
+  if(users.length===0){
+    g.innerHTML=`<div class="bk-empty" style="grid-column:1/-1">📚<br><br>هێشتا هیچ پەرتووکخانەیەک دروست نەکراوە<br><span style="font-size:.78rem;color:var(--text3)">پەرتووکخانەی کەسی خۆت دروست بکە</span></div>`;
+    return;
+  }
+  users.forEach(u=>{
+    const lib=bkLibs[u];
+    const cnt=lib.books?lib.books.length:0;
+    const initials=u.slice(0,2).toUpperCase();
+    const d=document.createElement('div');
+    d.className='bk-user-card';
+    d.innerHTML=`
+      <div class="bk-user-avatar">${initials}</div>
+      <div class="bk-user-name">${u}</div>
+      <div class="bk-user-cnt">${cnt} پەرتووک</div>`;
+    d.onclick=()=>openUserLib(u);
+    g.appendChild(d);
+  });
+}
+
+// ── Show create form ──
+function showCreateUser(){
+  document.getElementById('cuName').value='';
+  document.getElementById('cuPass').value='';
+  document.getElementById('cuPass2').value='';
+  document.getElementById('cuErr').textContent='';
+  bkView('bkCreate');
+  setTimeout(()=>document.getElementById('cuName').focus(),150);
+}
+
+// ── Create user ──
+function createUser(){
+  const name=document.getElementById('cuName').value.trim();
+  const pass=document.getElementById('cuPass').value;
+  const pass2=document.getElementById('cuPass2').value;
+  const err=document.getElementById('cuErr');
+  if(!name){ err.textContent='ناوت بنووسە'; return; }
+  if(bkLibs[name]){ err.textContent='ئەم ناوە پێشتر بەکاردێت، ناوی دیکە هەڵبژێرە'; return; }
+  if(pass.length<4){ err.textContent='پاسوورد دەبێت لانیکم ٤ پیت بێت'; return; }
+  if(pass!==pass2){ err.textContent='پاسووردەکان یەکسان نین'; return; }
+  bkLibs[name]={ pass: hashStr(pass), books:[] };
+  bkSave();
+  // go straight to their library as editor
+  bkCurrent=name; bkIsEditor=true;
+  viewUserBooks(name,true);
+}
+
+// ── Open user lib (prompt login) ──
+function openUserLib(u){
+  bkCurrent=u;
+  const lib=bkLibs[u];
+  document.getElementById('bkLoginTitle').textContent=`📚 ${u}`;
+  document.getElementById('bkLoginAvatar').textContent=u.slice(0,2).toUpperCase();
+  document.getElementById('liPass').value='';
+  document.getElementById('liErr').textContent='';
+  bkView('bkLogin');
+  setTimeout(()=>document.getElementById('liPass').focus(),150);
+}
+
+// ── Login as editor ──
+function loginUser(){
+  const pass=document.getElementById('liPass').value;
+  const lib=bkLibs[bkCurrent];
+  if(!lib){ bkView('bkHome'); return; }
+  if(hashStr(pass)===lib.pass){
+    bkIsEditor=true;
+    viewUserBooks(bkCurrent,true);
+  } else {
+    document.getElementById('liErr').textContent='پاسووردی هەڵە!';
+    document.getElementById('liPass').value='';
+    document.getElementById('liPass').focus();
+  }
+}
+
+// ── View books (editor or viewer) ──
+function viewUserBooks(u, isEditor){
+  bkCurrent=u; bkIsEditor=isEditor;
+  const lib=bkLibs[u]||{books:[]};
+  document.getElementById('bkLibName').textContent=u;
+  const cnt=lib.books?lib.books.length:0;
+  document.getElementById('bkLibCount').textContent=cnt+' پەرتووک';
+  document.getElementById('bkAddForm').style.display=isEditor?'':'none';
+  document.getElementById('bkLibDelBtn').style.display=isEditor?'':'none';
+  // reset add form
+  if(isEditor){
+    document.getElementById('bkNameInput').value='';
+    document.getElementById('bkAuthInput').value='';
+    document.getElementById('bkLinkInput').value='';
+    resetImgPreview();
+    bkImgData='';
+  }
+  bkView('bkUserLib');
+  renderBkGrid();
+  updateBkPreview();
+}
+
+// ── Render books grid ──
+function renderBkGrid(){
+  const g=document.getElementById('bkpanelGrid');
+  if(!g)return;
+  const lib=bkLibs[bkCurrent];
+  const bks=(lib&&lib.books)||[];
+  g.innerHTML='';
+  if(bks.length===0){
+    g.innerHTML=`<div class="bk-empty">📚<br><br>هێشتا پەرتووک زیاد نەکراوە</div>`;
+    return;
+  }
+  bks.forEach((b,i)=>{
+    const el=b.link?document.createElement('a'):document.createElement('div');
+    el.className='bk-card';
+    if(b.link){ el.href=b.link;el.target='_blank';el.rel='noopener';el.style.cssText='text-decoration:none;color:inherit'; }
+    el.innerHTML=`
+      ${b.img?`<img src="${b.img}" class="bk-card-img" alt="${b.title}">` : `<div class="bk-card-noimg">📖</div>`}
+      <div class="bk-card-body">
+        <div class="bk-card-title">${b.title}</div>
+        ${b.author?`<div class="bk-card-author">${b.author}</div>`:''}
+        ${b.link?`<div class="bk-card-link">🔗 لینک</div>`:''}
+      </div>
+      ${bkIsEditor?`<button class="bk-card-del" onclick="event.preventDefault();event.stopPropagation();deleteBook(${i})">✕</button>`:''}`;
+    g.appendChild(el);
+  });
+}
+
+// ── Preview big card thumbs ──
+function updateBkPreview(){
+  const prev=document.getElementById('bkPreview');
+  if(!prev)return;
+  prev.innerHTML='';
+  // gather all books from all users
+  let allBooks=[];
+  Object.values(bkLibs).forEach(lib=>{ if(lib.books) allBooks=allBooks.concat(lib.books); });
+  const total=allBooks.length;
+  const el1=document.getElementById('bkCount');
+  if(el1) el1.textContent=total;
+  const show=allBooks.slice(-4).reverse();
+  if(show.length===0){
+    const d=document.createElement('div');d.className='bk-thumb-empty';d.textContent='📖';prev.appendChild(d);return;
+  }
+  show.forEach(b=>{
+    if(b.img){ const img=document.createElement('img');img.src=b.img;img.className='bk-thumb';prev.appendChild(img); }
+    else { const d=document.createElement('div');d.className='bk-thumb-empty';d.textContent='📖';prev.appendChild(d); }
+  });
+}
+
+// ── Add book ──
+function addBook(){
+  const title=document.getElementById('bkNameInput').value.trim();
+  if(!title||!bkIsEditor)return;
+  const author=document.getElementById('bkAuthInput').value.trim();
+  const raw=document.getElementById('bkLinkInput').value.trim();
+  const link=raw&&!raw.startsWith('http')?'https://'+raw:raw;
+  if(!bkLibs[bkCurrent]) bkLibs[bkCurrent]={books:[]};
+  bkLibs[bkCurrent].books.push({title,author,img:bkImgData||'',link});
+  bkSave();
+  document.getElementById('bkNameInput').value='';
+  document.getElementById('bkAuthInput').value='';
+  document.getElementById('bkLinkInput').value='';
+  resetImgPreview(); bkImgData='';
+  const cnt=bkLibs[bkCurrent].books.length;
+  document.getElementById('bkLibCount').textContent=cnt+' پەرتووک';
+  renderBkGrid(); updateBkPreview();
+}
+
+// ── Delete book ──
+function deleteBook(i){
+  if(!bkIsEditor)return;
+  bkLibs[bkCurrent].books.splice(i,1);
+  bkSave();
+  const cnt=bkLibs[bkCurrent].books.length;
+  document.getElementById('bkLibCount').textContent=cnt+' پەرتووک';
+  renderBkGrid(); updateBkPreview();
+}
+
+// ── Delete user library ──
+function deleteUser(){
+  if(!bkIsEditor)return;
+  if(!confirm(`پەرتووکخانەی "${bkCurrent}" بە تەواوی بسڕیتەوە؟`))return;
+  delete bkLibs[bkCurrent];
+  bkSave(); bkCurrent=''; bkIsEditor=false;
+  renderUserHome(); bkView('bkHome');
+}
+
+// ── Reset img preview ──
+function resetImgPreview(){
+  const p=document.getElementById('bkImgPreview');
+  if(p) p.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
+}
+
+function previewBkImg(input){
+  const file=input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{ bkImgData=e.target.result; const p=document.getElementById('bkImgPreview'); if(p) p.innerHTML=`<img src="${bkImgData}" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`; };
+  reader.readAsDataURL(file);
+}
+
+// ── Open/close panel ──
+function openBooks(){
+  bkLoad(); renderUserHome(); bkView('bkHome');
+  document.getElementById('bkpanelOver').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeBooks(){
+  document.getElementById('bkpanelOver').classList.remove('on');
+  document.body.style.overflow='';
+}
+function closeBkOut(e){ if(e.target===document.getElementById('bkpanelOver'))closeBooks(); }
+
+function renderBooks(){ updateBkPreview(); }
+
+// ═══════════════════════════════
+//  YOUTUBE SYSTEM
+// ═══════════════════════════════
+const YT_STORE = 'ytVideos_zana';
+let ytVideos = [];
+let ytAdminUnlocked = false;
+
+(function ytLoad(){
+  try{ const s=localStorage.getItem(YT_STORE); if(s) ytVideos=JSON.parse(s); }
+  catch(e){ ytVideos=[]; }
+})();
+function ytSave(){ try{ localStorage.setItem(YT_STORE,JSON.stringify(ytVideos)); }catch(e){} }
+
+function ytGetId(url){
+  if(!url) return '';
+  url=url.trim();
+  let m;
+  m=url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);      if(m) return m[1];
+  m=url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);            if(m) return m[1];
+  m=url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);        if(m) return m[1];
+  m=url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);         if(m) return m[1];
+  m=url.match(/^([a-zA-Z0-9_-]{11})$/);                if(m) return m[1];
+  return '';
+}
+
+// Render video cards — click opens YouTube, hover shows upload btn for admin
+function renderYT(){
+  const g=document.getElementById('ytGrid');
+  if(!g) return;
+  g.innerHTML='';
+  if(!ytVideos.length){
+    g.innerHTML=`<div class="yt-empty">▶️<br><br>هێشتا ڤیدیۆ زیاد نەکراوە</div>`;
+    return;
+  }
+  ytVideos.forEach((v,i)=>{
+    const url=v.url||(v.id?`https://www.youtube.com/watch?v=${v.id}`:'#');
+    const hasThumb=!!v.thumb;
+    const d=document.createElement('div');
+    d.className='yt-card';
+    d.innerHTML=`
+      <a href="${url}" target="_blank" rel="noopener" class="yt-thumb-link">
+        <div class="yt-thumb">
+          ${hasThumb
+            ? `<img src="${v.thumb}" alt="${v.title||'ڤیدیۆ'}" style="width:100%;height:100%;object-fit:cover;display:block">`
+            : `<div class="yt-nothumb"><svg width="38" height="38" viewBox="0 0 24 24" fill="rgba(255,80,80,0.85)"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.4 2.8 12 2.8 12 2.8s-4.4 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.5 12 21.5 12 21.5s4.4 0 6.8-.2c.6-.1 1.9-.1 3-1.2.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg><span class="yt-nothumb-lbl">وێنە هەڵبژێرە ↑</span></div>`
+          }
+          <div class="yt-play-btn"><span class="yt-play-icon"></span></div>
+        </div>
+      </a>
+      <div class="yt-card-body">
+        <div class="yt-card-title">${v.title||'ڤیدیۆی ئەندازیاری'}</div>
+      </div>
+      ${ytAdminUnlocked?`
+        <button class="yt-thumb-upload-btn" onclick="triggerYTThumb(${i},event)" title="وێنەی ڤیدیۆ هەڵبژێرە">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          وێنە
+        </button>
+        <button class="yt-card-del vis" onclick="deleteYT(${i})" title="سڕینەوە">✕</button>
+      `:''}`;
+    g.appendChild(d);
+  });
+}
+
+// Admin: upload custom thumbnail
+function triggerYTThumb(idx, e){
+  e.stopPropagation();
+  let inp=document.getElementById(`ytthumb_${idx}`);
+  if(!inp){
+    inp=document.createElement('input');
+    inp.type='file'; inp.accept='image/*'; inp.id=`ytthumb_${idx}`;
+    inp.style.display='none';
+    document.body.appendChild(inp);
+  }
+  inp.onchange=function(){
+    const file=this.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      ytVideos[idx].thumb=ev.target.result;
+      ytSave();
+      renderYT();
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+function addYT(){
+  const urlEl=document.getElementById('ytLinkInput');
+  const titleEl=document.getElementById('ytTitleInput');
+  const errEl=document.getElementById('ytAddErr');
+  const url=urlEl?urlEl.value.trim():'';
+  if(!url){ if(errEl){errEl.textContent='لینک بنووسە';errEl.style.display='block';} return; }
+  const id=ytGetId(url);
+  if(!id){
+    if(errEl){errEl.textContent='لینکی یوتیوب نادروستە ❌';errEl.style.display='block';}
+    if(urlEl){urlEl.style.borderColor='rgba(255,60,60,0.7)';setTimeout(()=>{urlEl.style.borderColor='';},1500);}
+    return;
+  }
+  if(errEl) errEl.style.display='none';
+  ytVideos.unshift({id, title:titleEl?titleEl.value.trim():'', url, thumb:''});
+  ytSave();
+  if(urlEl) urlEl.value='';
+  if(titleEl) titleEl.value='';
+  renderYT();
+}
+
+function deleteYT(i){
+  ytVideos.splice(i,1);
+  ytSave();
+  renderYT();
+}
+
+function ytUnlock(){
+  if(ytAdminUnlocked){ showYTAdminBar(); return; }
+  showPassOverlay(()=>{ ytAdminUnlocked=true; showYTAdminBar(); renderYT(); });
+}
+function showYTAdminBar(){
+  const b=document.getElementById('ytAdminBar'); if(b) b.style.display='block';
+  const u=document.getElementById('ytUnlockBar'); if(u) u.style.display='none';
+}
+function closeYTModal(){}
+function closeYTPlayer(){}
+function closeYT(){}
+
+// ═══════════════════════════════
+//  TELEGRAM CHANNELS SYSTEM
+// ═══════════════════════════════
+const TGC_STORE='tgChannels_zana';
+let tgChannels=[];
+let tgcAdmin=false;
+
+(function tgcLoad(){
+  try{ const s=localStorage.getItem(TGC_STORE); if(s) tgChannels=JSON.parse(s); }
+  catch(e){ tgChannels=[]; }
+})();
+function tgcSave(){ try{ localStorage.setItem(TGC_STORE,JSON.stringify(tgChannels)); }catch(e){} }
+
+function renderTGC(){
+  const g=document.getElementById('tgcGrid');
+  if(!g) return;
+  g.innerHTML='';
+  if(!tgChannels.length){
+    g.innerHTML=`<div class="tgc-empty">✈️<br><br>هێشتا کەناڵ/گروپ زیاد نەکراوە</div>`;
+    return;
+  }
+  tgChannels.forEach((c,i)=>{
+    const initials=(c.name||'TG').slice(0,2).toUpperCase();
+    const a=document.createElement('a');
+    a.className='tgc-card rv';
+    a.href=c.url||'#';
+    a.target='_blank';
+    a.rel='noopener';
+    a.innerHTML=`
+      <div class="tgc-top">
+        <div class="tgc-img-wrap">
+          <div class="tgc-avatar">
+            ${c.img ? `<img src="${c.img}" alt="${c.name}">` : `<span>${initials}</span>`}
+          </div>
+        </div>
+        <div class="tgc-info">
+          <div class="tgc-name">${c.name||'کەناڵ'}</div>
+          ${c.desc ? `<div class="tgc-desc">${c.desc}</div>` : ''}
+        </div>
+      </div>
+      <div class="tgc-join">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.367l-2.969-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.967.192z"/></svg>
+        بەشداربوون
+      </div>
+      ${tgcAdmin ? `
+        <button class="tgc-del" onclick="event.preventDefault();event.stopPropagation();deleteTGC(${i})">✕</button>
+        <button class="tgc-upload-btn" onclick="event.preventDefault();event.stopPropagation();triggerTGCImg(${i})">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          وێنە
+        </button>
+      ` : ''}`;
+    g.appendChild(a);
+  });
+}
+
+function triggerTGCImg(idx){
+  let inp=document.getElementById(`tgcimg_${idx}`);
+  if(!inp){
+    inp=document.createElement('input');
+    inp.type='file';inp.accept='image/*';inp.id=`tgcimg_${idx}`;
+    inp.style.display='none';
+    document.body.appendChild(inp);
+  }
+  inp.onchange=function(){
+    const file=this.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{ tgChannels[idx].img=ev.target.result; tgcSave(); renderTGC(); };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+function addTGC(){
+  const urlEl=document.getElementById('tgcLinkInput');
+  const nameEl=document.getElementById('tgcNameInput');
+  const descEl=document.getElementById('tgcDescInput');
+  const errEl=document.getElementById('tgcAddErr');
+  const url=(urlEl?urlEl.value.trim():'');
+  const name=(nameEl?nameEl.value.trim():'');
+  if(!url||!name){
+    if(errEl){errEl.textContent='لینک و ناو پێویستن ❗';errEl.style.display='block';}
+    return;
+  }
+  const finalUrl=url.startsWith('http')?url:'https://'+url;
+  if(errEl) errEl.style.display='none';
+  tgChannels.unshift({url:finalUrl, name, desc:descEl?descEl.value.trim():'', img:''});
+  tgcSave();
+  if(urlEl) urlEl.value='';
+  if(nameEl) nameEl.value='';
+  if(descEl) descEl.value='';
+  renderTGC();
+}
+
+function deleteTGC(i){
+  tgChannels.splice(i,1);
+  tgcSave();
+  renderTGC();
+}
+
+function tgcUnlock(){
+  if(tgcAdmin){ showTGCAdminBar(); return; }
+  showPassOverlay(()=>{ tgcAdmin=true; showTGCAdminBar(); renderTGC(); });
+}
+function showTGCAdminBar(){
+  const b=document.getElementById('tgcAdminBar'); if(b) b.style.display='block';
+  const u=document.getElementById('tgcUnlockBar'); if(u) u.style.display='none';
+}
+
+// ═══════════════════════════════
+//  SOFTWARE DOWNLOAD SYSTEM
+// ═══════════════════════════════
+const SW_STORE='swSoftware_zana';
+let swList=[];
+let swAdmin=false;
+
+(function swLoad(){
+  try{ const s=localStorage.getItem(SW_STORE); if(s) swList=JSON.parse(s); }
+  catch(e){ swList=[]; }
+})();
+function swSave(){ try{ localStorage.setItem(SW_STORE,JSON.stringify(swList)); }catch(e){} }
+
+const SW_ICONS={
+  'cg':'📐','cv':'🧮','cc':'🏗️','cgr':'🛣️','cp':'💧','cg2':'🔧'
+};
+const SW_LABELS={
+  'cg':'DESIGN','cv':'ANALYSIS','cc':'BIM','cgr':'HIGHWAY','cp':'WATER','cg2':'OTHER'
+};
+const SW_NAMES_KU={
+  'cg':'دیزاین','cv':'ئەنالیز','cc':'BIM','cgr':'ڕێگا','cp':'ئاو','cg2':'دیکە'
+};
+
+function renderSW(){
+  const g=document.getElementById('swGrid');
+  if(!g) return;
+  g.innerHTML='';
+  if(!swList.length){
+    g.innerHTML=`<div style="text-align:center;padding:3rem;color:var(--text3);font-size:.9rem;grid-column:1/-1">⚙️<br><br>هێشتا سۆفتویەر زیاد نەکراوە</div>`;
+    return;
+  }
+  swList.forEach((s,i)=>{
+    const cat=s.cat||'cg2';
+    const ico=SW_ICONS[cat]||'🔧';
+    const lbl=SW_LABELS[cat]||'OTHER';
+    const nm=SW_NAMES_KU[cat]||'دیکە';
+    // reuse pcard classes for consistent look
+    const el=s.url?document.createElement('a'):document.createElement('div');
+    el.className=`pcard ${cat==='cg2'?'cg':cat}`;
+    if(s.url){el.href=s.url.startsWith('http')?s.url:'https://'+s.url;el.target='_blank';el.rel='noopener';}
+    el.style.position='relative';
+    el.innerHTML=`
+      <div class="pico">${ico}</div>
+      <div class="pbody">
+        <div class="plbl">${lbl} · ${nm}</div>
+        <div class="ptit">${s.name}</div>
+        <div class="pdesc" style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">
+          ${s.ver?`<span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:5px;padding:1px 8px;font-size:.7rem;color:var(--text3)">${s.ver}</span>`:''}
+          ${s.url?`<span style="font-size:.72rem;color:var(--cyan);font-weight:600">↓ دانلۆد</span>`:'<span style="font-size:.72rem;color:var(--text3)">بەبێ لینک</span>'}
+        </div>
+      </div>
+      <span class="parr">↓</span>
+      ${swAdmin?`<button style="position:absolute;top:8px;left:8px;width:22px;height:22px;background:rgba(255,60,60,0.85);border:none;border-radius:50%;color:#fff;font-size:.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s" class="sw-del-btn" onclick="event.preventDefault();event.stopPropagation();deleteSW(${i})">✕</button>`:''}`;
+    // show del on hover via CSS
+    if(swAdmin){
+      el.addEventListener('mouseenter',()=>{
+        const btn=el.querySelector('.sw-del-btn'); if(btn) btn.style.opacity='1';
+      });
+      el.addEventListener('mouseleave',()=>{
+        const btn=el.querySelector('.sw-del-btn'); if(btn) btn.style.opacity='0';
+      });
+    }
+    g.appendChild(el);
+  });
+}
+
+function addSW(){
+  const nameEl=document.getElementById('swNameInput');
+  const linkEl=document.getElementById('swLinkInput');
+  const verEl=document.getElementById('swVerInput');
+  const catEl=document.getElementById('swCatInput');
+  const errEl=document.getElementById('swAddErr');
+  const name=nameEl?nameEl.value.trim():'';
+  const url=linkEl?linkEl.value.trim():'';
+  if(!name){
+    if(errEl){errEl.textContent='ناوی سۆفتویەر بنووسە ❗';errEl.style.display='block';}
+    return;
+  }
+  if(errEl) errEl.style.display='none';
+  swList.unshift({
+    name, url, ver:verEl?verEl.value.trim():'', cat:catEl?catEl.value:'cg2'
+  });
+  swSave();
+  if(nameEl) nameEl.value='';
+  if(linkEl) linkEl.value='';
+  if(verEl)  verEl.value='';
+  renderSW();
+}
+
+function deleteSW(i){
+  swList.splice(i,1);
+  swSave();
+  renderSW();
+}
+
+function swUnlock(){
+  if(swAdmin){ showSWAdminBar(); return; }
+  showPassOverlay(()=>{ swAdmin=true; showSWAdminBar(); renderSW(); });
+}
+function showSWAdminBar(){
+  const b=document.getElementById('swAdminBar'); if(b) b.style.display='block';
+  const u=document.getElementById('swUnlockBar'); if(u) u.style.display='none';
+}
+
+// ═══════════════════════════════
+// Paychen
+const PC_RAW=[
+  {ico:'🏛️',lbl:'PLATFORM',title:'Civilax',url:'https://www.civilax.com',c:'cg'},
+  {ico:'📐',lbl:'SOFTWARE',title:'SkyCiv',url:'https://skyciv.com',c:'cc'},
+  {ico:'🧮',lbl:'CALCULATOR',title:'Omni Calculator',url:'https://www.omnicalculator.com',c:'cv'},
+  {ico:'📚',lbl:'LIBRARY',title:'Engineering Books PDF',url:'https://www.engineeringbookspdf.com',c:'cgr'},
+  {ico:'🎓',lbl:'COURSE',title:'MIT OpenCourseWare',url:'https://ocw.mit.edu/courses/civil-and-environmental-engineering',c:'cp'},
+  {ico:'🔬',lbl:'RESEARCH',title:'ResearchGate',url:'https://www.researchgate.net',c:'cg'},
+  {ico:'🏗️',lbl:'STANDARD',title:'ASCE Library',url:'https://ascelibrary.org',c:'cc'},
+  {ico:'🌐',lbl:'TOOL',title:'AutoCAD Web App',url:'https://web.autocad.com',c:'cv'},
+];
+
+function renderPaychen(){
+  const g=document.getElementById('pcgrid');
+  if(!g)return;
+  g.innerHTML='';
+  const ds=T('pc_ds');
+  PC_RAW.forEach((p,i)=>{
+    const a=document.createElement('a');
+    a.className=`pcard ${p.c}`;a.href=p.url;a.target='_blank';a.rel='noopener';
+    a.innerHTML=`<div class="pico">${p.ico}</div><div class="pbody"><div class="plbl">${p.lbl}</div><div class="ptit">${p.title}</div><div class="pdesc">${ds[i]}</div></div><span class="parr">↗</span>`;
+    g.appendChild(a);
+    revealEl(a);
+  });
+}
+// ═══════════════════════════════
+function setLang(l){
+  lang=l;
+  const isEn=(l==='en');
+  document.documentElement.dir=isEn?'ltr':'rtl';
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lbtn').forEach(b=>{
+    const map={ku:'کوردی',ar:'عربی',en:'EN'};
+    b.classList.toggle('on',b.textContent.trim()===map[l]);
+  });
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const v=T(el.getAttribute('data-t'));
+    if(v!==undefined) el.innerHTML=v;
+  });
+  renderOwner();
+  renderIG();
+  renderBooks();
+  renderPaychen();
+  
+}
+
+// ═══════════════════════════════
+//  SLIDE
+// ═══════════════════════════════
+function openSlide(idx){
+  const s=SL[lang][idx];
+  const C=s.c, CR=s.cr;
+  document.getElementById('slbox').innerHTML=`
+    <div class="sltop">
+      <button class="slclose" onclick="closeSlide()">✕</button>
+      <div style="position:absolute;top:-70px;right:-70px;width:320px;height:320px;border-radius:50%;background:rgba(${CR},0.07);filter:blur(80px);pointer-events:none"></div>
+      <div style="position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,transparent,${C},transparent);box-shadow:0 0 10px rgba(${CR},0.55)"></div>
+      <span class="slico">${s.ico}</span>
+      <div class="sltag" style="color:${C};background:rgba(${CR},0.08);border:1px solid rgba(${CR},0.2)">${s.tag}</div>
+      <div class="sltitle">${s.title}</div>
+      <div class="slintro">${s.intro}</div>
+    </div>
+    <div class="slbody">
+      ${s.secs.map(sec=>`
+        <div class="slsec">
+          <div class="slsech"><span>${sec.i}</span>${sec.t}</div>
+          <div class="slpts">${sec.p.map(pt=>`<div class="slpt"><div class="slptd" style="background:${C};box-shadow:0 0 6px rgba(${CR},0.55)"></div><span>${pt}</span></div>`).join('')}</div>
+        </div>`).join('')}
+      <div class="slsec">
+        <div class="slsech"><span>⚙️</span>${T('sl_soft')}</div>
+        <div class="sltools">${s.tools.map(t=>`<span class="sltool" style="color:${C};background:rgba(${CR},0.07);border:1px solid rgba(${CR},0.17)">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  document.getElementById('slover').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeSlide(){
+  document.getElementById('slover').classList.remove('on');
+  document.body.style.overflow='';
+}
+function closeSlideOut(e){if(e.target===document.getElementById('slover'))closeSlide()}
+
+// ═══════════════════════════════
+//  MODAL
+// ═══════════════════════════════
+function openModal(){document.getElementById('mover').classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('mover').classList.remove('on');document.body.style.overflow=''}
+function closeMOut(e){if(e.target===document.getElementById('mover'))closeModal()}
+
+// ═══════════════════════════════
+//  THEME
+// ═══════════════════════════════
+const THEMES=['','theme-purple','theme-green','theme-sunset'];
+let curTheme=1;
+function setTheme(n){
+  curTheme=n;
+  // remove all themes first
+  document.body.classList.remove('theme-purple','theme-green','theme-sunset');
+  if(n>1) document.body.classList.add(THEMES[n-1]);
+  document.querySelectorAll('.tbtn').forEach((b,i)=>b.classList.toggle('on',i===n-1));
+}
+
+// ═══════════════════════════════
+//  MODE
+// ═══════════════════════════════
+function toggleMode(){
+  dark=!dark;
+  document.body.classList.toggle('light',!dark);
+  document.getElementById('mico').textContent=dark?'🌙':'☀️';
+  
+}
+
+// ═══════════════════════════════
+//  NAV
+// ═══════════════════════════════
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow=window.scrollY>50?'0 4px 24px rgba(0,0,0,0.38)':'none';
+});
+function toggleNav(){document.getElementById('nlinks').classList.toggle('op')}
+
+// ═══════════════════════════════
+//  KEYBOARD
+// ═══════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSlide();closeModal();closeBooks();closeYTPlayer();}
+});
+
+// ═══════════════════════════════
+//  FLOATING ICONS
+// ═══════════════════════════════
+['⚙️','🔩','📏','🏗️','🌉','🛣️','💧','📐','🧱','🔧','📊','🏛️','⚡','🔬'].forEach(ic=>{
+  const el=document.createElement('div');
+  el.className='fi';el.textContent=ic;
+  el.style.cssText=`top:${10+Math.random()*80}%;right:${5+Math.random()*90}%;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*5}s;font-size:${1.1+Math.random()*1.4}rem`;
+  document.getElementById('ficons').appendChild(el);
+});
+
+// ═══════════════════════════════
+//  INIT — کۆتایی راستکردنەوە
+// ═══════════════════════════════
+// Observe static .rv elements
+document.querySelectorAll('.rv').forEach(el=>revealEl(el));
+
+// Render dynamic sections
+renderOwner();
+renderIG();
+renderBooks();
+renderPaychen();
+renderYT();
+renderTGC();
+renderSW();
+</script>
+</body>
+</html>
